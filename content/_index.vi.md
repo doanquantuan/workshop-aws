@@ -5,15 +5,15 @@ weight: 1
 chapter: false
 ---
 
-
+# Báo cáo thực tập
 ### Thông tin sinh viên:
-&emsp; **Họ và tên:** Nguyễn Văn A
+&emsp; **Họ và tên:** Đoàn Quân Tuấn
 
-&emsp; **Số điện thoại:** 0989888999
+&emsp; **Số điện thoại:** 0869551352
 
-&emsp; **Email:** Anguyenvan@gmail.com
+&emsp; **Email:** doanquantuan2005@gmail.com
 
-&emsp; **Trường:** Đại học Sư phạm Kỹ thuật TP.HCM
+&emsp; **Trường:** Đại học Công nghệ Kỹ thuật TP.HCM
 
 &emsp; **Ngành:** Công nghệ thông tin
 
@@ -23,7 +23,7 @@ chapter: false
 
 &emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Thời gian thực tập:** Từ ngày 12/08/2025 đến ngày 12/11/2025
+&emsp; **Thời gian thực tập:** Từ ngày 01/10/2026 đến ngày 01/01/2027
 
 ![Ảnh đại diện của bạn](/images/avatar.png)
 

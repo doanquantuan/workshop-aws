@@ -1,32 +1,31 @@
 ---
 title: "Internship Report"
-date: 2026-09-01
+date: 2024-01-01
 weight: 1
 chapter: false
 ---
 
 
-
-
+# Internship Report
 
 ### Student Information:
 &emsp; **Full Name:** Doan Quan Tuan
 
 &emsp; **Phone Number:** 0869551352
 
-&emsp; **Email:** 23110354@student.hcmute.edu.vn
+&emsp; **Email:** doanquantuan2005@gmail.com
 
 &emsp; **University:** Ho Chi Minh City University of Technology and Engineering
 
 &emsp; **Major:** Information Technology
 
-&emsp; **Class:**
+&emsp; **Class:** AWS082025
 
 &emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
 
 &emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Internship Duration:** From 01/09/2026 to 01/01/2027
+&emsp; **Internship Duration:** From 01/10/2025 to 01/01/2025
 
 ![Your profile picture](/images/avatar.png)
 
@@ -39,4 +38,3 @@ chapter: false
 5.  [Workshop](5-Workshop/)
 6.  [Self-evaluation](6-Self-evaluation/)
 7.  [Sharing and Feedback](7-Feedback/)
-
