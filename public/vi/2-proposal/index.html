@@ -15,21 +15,21 @@
     <title>Bản đề xuất :: Báo cáo thực tập</title>
 
     
-    <link href="/css/nucleus.css?1796224846" rel="stylesheet">
-    <link href="/css/fontawesome-all.min.css?1796224846" rel="stylesheet">
-    <link href="/css/hybrid.css?1796224846" rel="stylesheet">
-    <link href="/css/featherlight.min.css?1796224846" rel="stylesheet">
-    <link href="/css/perfect-scrollbar.min.css?1796224846" rel="stylesheet">
-    <link href="/css/auto-complete.css?1796224846" rel="stylesheet">
-    <link href="/css/atom-one-dark-reasonable.css?1796224846" rel="stylesheet">
-    <link href="/css/theme.css?1796224846" rel="stylesheet">
-    <link href="/css/hugo-theme.css?1796224846" rel="stylesheet">
+    <link href="/css/nucleus.css?1796487225" rel="stylesheet">
+    <link href="/css/fontawesome-all.min.css?1796487225" rel="stylesheet">
+    <link href="/css/hybrid.css?1796487225" rel="stylesheet">
+    <link href="/css/featherlight.min.css?1796487225" rel="stylesheet">
+    <link href="/css/perfect-scrollbar.min.css?1796487225" rel="stylesheet">
+    <link href="/css/auto-complete.css?1796487225" rel="stylesheet">
+    <link href="/css/atom-one-dark-reasonable.css?1796487225" rel="stylesheet">
+    <link href="/css/theme.css?1796487225" rel="stylesheet">
+    <link href="/css/hugo-theme.css?1796487225" rel="stylesheet">
     
-    <link href="/css/theme-workshop.css?1796224846" rel="stylesheet">
+    <link href="/css/theme-workshop.css?1796487225" rel="stylesheet">
     
     
 
-    <script src="/js/jquery-3.3.1.min.js?1796224846"></script>
+    <script src="/js/jquery-3.3.1.min.js?1796487225"></script>
 
     <style>
       :root #header + #content > #left > #rlblock_left{
@@ -59,14 +59,14 @@
     <span data-search-clear=""><i class="fas fa-times"></i></span>
 </div>
 
-<script type="text/javascript" src="/js/lunr.min.js?1796224846"></script>
-<script type="text/javascript" src="/js/auto-complete.js?1796224846"></script>
+<script type="text/javascript" src="/js/lunr.min.js?1796487225"></script>
+<script type="text/javascript" src="/js/auto-complete.js?1796487225"></script>
 <script type="text/javascript">
     
         var baseurl = "http:\/\/localhost:1313\/\/vi";
     
 </script>
-<script type="text/javascript" src="/js/search.js?1796224846"></script>
+<script type="text/javascript" src="/js/search.js?1796487225"></script>
  
   </div>
 
@@ -825,7 +825,7 @@
     <br>
     <b> Last Updated </b> <br>
     <i>
-        <font color=orange>02-12-2026</font>
+        <font color=orange>05-12-2026</font>
     </i>
 </left>
 <left>
@@ -883,7 +883,7 @@
                     <div class="progress">
   <div class="wrapper"><nav id="TableOfContents">
   <ul>
-    <li><a href="#giải-pháp-aws-serverless-hợp-nhất-cho-giám-sát-thời-tiết-thời-gian-thực">Giải pháp AWS Serverless hợp nhất cho giám sát thời tiết thời gian thực</a>
+    <li><a href="#giải-pháp-aws-serverless-cho-bán-vé-sự-kiện-và-check-in-theo-thời-gian-thực">Giải pháp AWS Serverless cho bán vé sự kiện và check-in theo thời gian thực</a>
       <ul>
         <li><a href="#1-tóm-tắt-điều-hành">1. Tóm tắt điều hành</a></li>
         <li><a href="#2-tuyên-bố-vấn-đề">2. Tuyên bố vấn đề</a></li>
@@ -919,27 +919,17 @@
 
 
 
-	
-<div
-  class="notices warning"
-  
->
-  <p>⚠️ <strong>Lưu ý:</strong> Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng <strong>không sao chép nguyên văn</strong> cho bài báo cáo của bạn kể cả warning này.</p>
-
-</div>
-
-<p>Tại phần này, bạn cần tóm tắt các nội dung trong workshop mà bạn <strong>dự tính</strong> sẽ làm.</p>
-<h1 id="iot-weather-platform-for-lab-research">IoT Weather Platform for Lab Research</h1>
-<h2 id="giải-pháp-aws-serverless-hợp-nhất-cho-giám-sát-thời-tiết-thời-gian-thực">Giải pháp AWS Serverless hợp nhất cho giám sát thời tiết thời gian thực</h2>
+	<h1 id="serverless-ticketing-platform-on-aws">Serverless Ticketing Platform on AWS</h1>
+<h2 id="giải-pháp-aws-serverless-cho-bán-vé-sự-kiện-và-check-in-theo-thời-gian-thực">Giải pháp AWS Serverless cho bán vé sự kiện và check-in theo thời gian thực</h2>
 <h3 id="1-tóm-tắt-điều-hành">1. Tóm tắt điều hành</h3>
-<p>IoT Weather Platform được thiết kế dành cho nhóm <em>ITea Lab</em> tại TP. Hồ Chí Minh nhằm nâng cao khả năng thu thập và phân tích dữ liệu thời tiết. Nền tảng hỗ trợ tối đa 5 trạm thời tiết, có khả năng mở rộng lên 10–15 trạm, sử dụng thiết bị biên Raspberry Pi kết hợp cảm biến ESP32 để truyền dữ liệu qua MQTT. Nền tảng tận dụng các dịch vụ AWS Serverless để cung cấp giám sát thời gian thực, phân tích dự đoán và tiết kiệm chi phí, với quyền truy cập giới hạn cho 5 thành viên phòng lab thông qua Amazon Cognito.</p>
+<p>Ticketing Platform được thiết kế dành cho nhóm <em>AWSolution</em> nhằm nâng cao khả năng bán vé, phát vé và kiểm soát ra vào tại sự kiện. Nền tảng phục vụ khoảng 100 đến 200 người dùng ở quy mô workshop, có khả năng mở rộng lên hàng chục nghìn lượt đặt vé mỗi tháng nhờ các dịch vụ AWS Serverless. Khách đặt vé và nhận mã QR qua email, nhân viên check-in bằng điện thoại hoặc laptop, và quyền truy cập được phân tách giữa Customer và Staff/Admin thông qua Amazon Cognito.</p>
 <h3 id="2-tuyên-bố-vấn-đề">2. Tuyên bố vấn đề</h3>
-<p><em>Vấn đề hiện tại</em><br>
-Các trạm thời tiết hiện tại yêu cầu thu thập dữ liệu thủ công, khó quản lý khi có nhiều trạm. Không có hệ thống tập trung cho dữ liệu hoặc phân tích thời gian thực, và các nền tảng bên thứ ba thường tốn kém và quá phức tạp.</p>
-<p><em>Giải pháp</em><br>
-Nền tảng sử dụng AWS IoT Core để tiếp nhận dữ liệu MQTT, AWS Lambda và API Gateway để xử lý, Amazon S3 để lưu trữ (bao gồm data lake), và AWS Glue Crawlers cùng các tác vụ ETL để trích xuất, chuyển đổi, tải dữ liệu từ S3 data lake sang một S3 bucket khác để phân tích. AWS Amplify với Next.js cung cấp giao diện web, và Amazon Cognito đảm bảo quyền truy cập an toàn. Tương tự như Thingsboard và CoreIoT, người dùng có thể đăng ký thiết bị mới và quản lý kết nối, nhưng nền tảng này hoạt động ở quy mô nhỏ hơn và phục vụ mục đích sử dụng nội bộ. Các tính năng chính bao gồm bảng điều khiển thời gian thực, phân tích xu hướng và chi phí vận hành thấp.</p>
-<p><em>Lợi ích và hoàn vốn đầu tư (ROI)</em><br>
-Giải pháp tạo nền tảng cơ bản để các thành viên phòng lab phát triển một nền tảng IoT lớn hơn, đồng thời cung cấp nguồn dữ liệu cho những người nghiên cứu AI phục vụ huấn luyện mô hình hoặc phân tích. Nền tảng giảm bớt báo cáo thủ công cho từng trạm thông qua hệ thống tập trung, đơn giản hóa quản lý và bảo trì, đồng thời cải thiện độ tin cậy dữ liệu. Chi phí hàng tháng ước tính 0,66 USD (theo AWS Pricing Calculator), tổng cộng 7,92 USD cho 12 tháng. Tất cả thiết bị IoT đã được trang bị từ hệ thống trạm thời tiết hiện tại, không phát sinh chi phí phát triển thêm. Thời gian hoàn vốn 6–12 tháng nhờ tiết kiệm đáng kể thời gian thao tác thủ công.</p>
+<p><em>Vấn đề hiện tại</em>
+Các sự kiện quy mô nhỏ và vừa thường bán vé bằng biểu mẫu hoặc bảng tính và check-in bằng danh sách thủ công. Cách này không kiểm soát được số lượng vé khi nhiều người đặt cùng lúc nên dễ bán quá số vé, khó phát hiện vé bị dùng lại hoặc vé giả, và phải gửi thông tin cho từng khách bằng tay. Các nền tảng bán vé bên thứ ba thường tính phí theo vé và khó tùy biến.</p>
+<p><em>Giải pháp</em>
+Nền tảng dùng Amazon S3 và Amazon CloudFront (kèm AWS WAF) để phát website, Amazon Cognito để đăng nhập và phân quyền, Amazon API Gateway và AWS Lambda để xử lý nghiệp vụ, Amazon DynamoDB để lưu sự kiện, booking và vé. Việc trừ vé và tạo booking nằm trong một giao dịch DynamoDB có điều kiện nên không bán quá số vé. Phát vé và thông báo chạy bất đồng bộ qua Amazon SQS (có dead-letter queue), Amazon SNS và Amazon SES. Check-in dùng cập nhật có điều kiện để mỗi vé chỉ dùng được một lần. Các tính năng chính gồm đặt vé an toàn khi nhiều người đặt cùng lúc, vé QR dùng một lần, email xác nhận, phân quyền theo vai trò, giám sát và chi phí vận hành thấp.</p>
+<p><em>Lợi ích và hoàn vốn đầu tư (ROI)</em>
+Giải pháp tạo nền tảng cơ bản để mở rộng thêm thanh toán, quản lý sự kiện hay nhiều sự kiện cùng lúc, đồng thời là tài liệu workshop có thể tái sử dụng cho các nhóm khác. Nền tảng giảm thao tác thủ công khi bán vé và check-in, tránh bán quá số vé và dùng lại vé. Chi phí hàng tháng ước tính khoảng 1,2 đến 1,5 USD, tương đương khoảng 15 đến 18 USD cho 12 tháng (ước tính ban đầu, cần xác nhận bằng AWS Pricing Calculator). Không phát sinh chi phí phần cứng vì check-in dùng điện thoại hoặc laptop có sẵn. Vì không có chi phí đầu tư ban đầu, lợi ích xuất hiện ngay từ sự kiện đầu tiên.</p>
 <h3 id="3-kiến-trúc-giải-pháp">3. Kiến trúc giải pháp</h3>
 <p>Nền tảng áp dụng kiến trúc AWS Serverless để quản lý dữ liệu từ 5 trạm dựa trên Raspberry Pi, có thể mở rộng lên 15 trạm. Dữ liệu được tiếp nhận qua AWS IoT Core, lưu trữ trong S3 data lake và xử lý bởi AWS Glue Crawlers và ETL jobs để chuyển đổi và tải vào một S3 bucket khác cho mục đích phân tích. Lambda và API Gateway xử lý bổ sung, trong khi Amplify với Next.js cung cấp bảng điều khiển được bảo mật bởi Cognito.</p>
 <p><img src="/images/2-Proposal/edge_architecture.jpeg" alt="IoT Weather Station Architecture"></p>
@@ -964,7 +954,7 @@ Giải pháp tạo nền tảng cơ bản để các thành viên phòng lab ph�
 <li><em>Quản lý người dùng</em>: Amazon Cognito giới hạn 5 tài khoản hoạt động.</li>
 </ul>
 <h3 id="4-triển-khai-kỹ-thuật">4. Triển khai kỹ thuật</h3>
-<p><em>Các giai đoạn triển khai</em><br>
+<p><em>Các giai đoạn triển khai</em>
 Dự án gồm 2 phần — thiết lập trạm thời tiết biên và xây dựng nền tảng thời tiết — mỗi phần trải qua 4 giai đoạn:</p>
 <ol>
 <li><em>Nghiên cứu và vẽ kiến trúc</em>: Nghiên cứu Raspberry Pi với cảm biến ESP32 và thiết kế kiến trúc AWS Serverless (1 tháng trước kỳ thực tập).</li>
@@ -990,7 +980,7 @@ Dự án gồm 2 phần — thiết lập trạm thời tiết biên và xây d�
 <li><em>Sau triển khai</em>: Nghiên cứu thêm trong vòng 1 năm.</li>
 </ul>
 <h3 id="6-ước-tính-ngân-sách">6. Ước tính ngân sách</h3>
-<p>Có thể xem chi phí trên <a href="https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01">AWS Pricing Calculator</a><br>
+<p>Có thể xem chi phí trên <a href="https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01">AWS Pricing Calculator</a>
 Hoặc tải <a href="../attachments/budget_estimation.pdf">tệp ước tính ngân sách</a>.</p>
 <p><em>Chi phí hạ tầng</em></p>
 <ul>
@@ -1026,7 +1016,7 @@ Hoặc tải <a href="../attachments/budget_estimation.pdf">tệp ước tính n
 <li>Sử dụng CloudFormation để khôi phục cấu hình liên quan đến chi phí.</li>
 </ul>
 <h3 id="8-kết-quả-kỳ-vọng">8. Kết quả kỳ vọng</h3>
-<p><em>Cải tiến kỹ thuật</em>: Dữ liệu và phân tích thời gian thực thay thế quy trình thủ công. Có thể mở rộng tới 10–15 trạm.<br>
+<p><em>Cải tiến kỹ thuật</em>: Dữ liệu và phân tích thời gian thực thay thế quy trình thủ công. Có thể mở rộng tới 10–15 trạm.
 <em>Giá trị dài hạn</em>: Nền tảng dữ liệu 1 năm cho nghiên cứu AI, có thể tái sử dụng cho các dự án tương lai.</p>
 
 
@@ -1680,19 +1670,19 @@ Hoặc tải <a href="../attachments/budget_estimation.pdf">tệp ước tính n
     <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
       <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
     </div>
-    <script src="/js/clipboard.min.js?1796224846"></script>
-    <script src="/js/perfect-scrollbar.min.js?1796224846"></script>
-    <script src="/js/perfect-scrollbar.jquery.min.js?1796224846"></script>
-    <script src="/js/jquery.sticky.js?1796224846"></script>
-    <script src="/js/featherlight.min.js?1796224846"></script>
-    <script src="/js/highlight.pack.js?1796224846"></script>
+    <script src="/js/clipboard.min.js?1796487225"></script>
+    <script src="/js/perfect-scrollbar.min.js?1796487225"></script>
+    <script src="/js/perfect-scrollbar.jquery.min.js?1796487225"></script>
+    <script src="/js/jquery.sticky.js?1796487225"></script>
+    <script src="/js/featherlight.min.js?1796487225"></script>
+    <script src="/js/highlight.pack.js?1796487225"></script>
     <script>hljs.initHighlightingOnLoad();</script>
-    <script src="/js/modernizr.custom-3.6.0.js?1796224846"></script>
-    <script src="/js/learn.js?1796224846"></script>
-    <script src="/js/hugo-learn.js?1796224846"></script>
+    <script src="/js/modernizr.custom-3.6.0.js?1796487225"></script>
+    <script src="/js/learn.js?1796487225"></script>
+    <script src="/js/hugo-learn.js?1796487225"></script>
 
-    <link href="/mermaid/mermaid.css?1796224846" rel="stylesheet" />
-    <script src="/mermaid/mermaid.js?1796224846"></script>
+    <link href="/mermaid/mermaid.css?1796487225" rel="stylesheet" />
+    <script src="/mermaid/mermaid.js?1796487225"></script>
     <script>
         mermaid.initialize({ startOnLoad: true });
     </script>

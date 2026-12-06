@@ -6,11 +6,7 @@ chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
-# Bài thu hoạch “GenAI-powered App-DB Modernization workshop”
+# Bài thu hoạch “First Cloud AI Journey: Weekly Meet Up 24/10”
 
 ### Mục Đích Của Sự Kiện
 
@@ -21,105 +17,140 @@ pre: " <b> 4.2. </b> "
 
 ### Danh Sách Diễn Giả
 
-- **Jignesh Shah** - Director, Open Source Databases
-- **Erica Liu** - Sr. GTM Specialist, AppMod
-- **Fabrianne Effendi** - Assc. Specialist SA, Serverless Amazon Web Services
+- **Kiệt Trần** - Revve AI
+- **Long Huỳnh** - Styl Solution
+- **Thịnh Nguyễn** - Styl Solution
+- **Xuân An** - Leader AWS Student Builder Group HCMUTE
+- **Khoa Kiều** - Tech Lead ACB
+- **Nghi Danh** - AWS Community Builder
 
 ### Nội Dung Nổi Bật
 
-#### Đưa ra các ảnh hưởng tiêu cực của kiến trúc ứng dụng cũ
+#### Session 1: Hear, Think, Speak - Building a Vietnamese voice-AI contact center on AWS (Anh Kiệt Trần)
 
-- Thời gian release sản phẩm lâu → Mất doanh thu/bỏ lỡ cơ hội
-- Hoạt động kém hiệu quả → Mất năng suất, tốn kém chi phí
-- Không tuân thủ các quy định về bảo mật → Mất an ninh, uy tín
+- kiến trúc Voice AI phục vụ tự động hóa quy trình phỏng vấn và sơ tuyển ứng viên.
+- Khám phá các giải pháp tối ưu hệ thống nhằm giảm thời gian phản hồi xuống khoảng 1,8 giây, giúp duy trì hội thoại tự nhiên và liền mạch.
+- AI thực hiện cuộc gọi trực tiếp để phỏng vấn sơ tuyển ứng viên cho vị trí Cloud Engineer bằng tiếng Việt.
+- Phân tích thách thức trong việc nhận diện giọng nói và duy trì độ chính xác khi người dùng giao tiếp trong môi trường có nhiều tạp âm.
+- Thảo luận về chi phí triển khai, duy trì và tối ưu tài nguyên khi vận hành hệ thống Voice AI trong thực tế.
 
-#### Chuyển đổi sang kiến trúc ứng dụng mới - Microservice Architecture
+#### Session 2: AWS Resource Access Manager (Anh Long Huỳnh)
 
-Chuyển đổi thành hệ thống modular – từng chức năng là một **dịch vụ độc lập** giao tiếp với nhau qua **sự kiện** với 3 trụ cột cốt lõi:
+- Tìm hiểu cách chia sẻ tài nguyên hạ tầng an toàn giữa các tài khoản thuộc cùng một AWS Organization thông qua AWS Resource Access Manager (RAM).
+- Khám phá giải pháp chia sẻ VPC và subnet giữa nhiều tài khoản, giúp tập trung quản trị và hạn chế việc triển khai hạ tầng mạng trùng lặp.
+- Tìm hiểu cách kết hợp IAM Policies và Service Control Policies (SCP) để phân quyền chi tiết, đồng thời thiết lập giới hạn quyền tối đa cho các tài khoản thành viên.
+- Làm rõ các lưu ý về kiểm soát truy cập, theo dõi hoạt động chia sẻ tài nguyên và kiểm toán khi triển khai AWS RAM.
 
-- **Queue Management**: Xử lý tác vụ bất đồng bộ
-- **Caching Strategy:** Tối ưu performance
-- **Message Handling:** Giao tiếp linh hoạt giữa services
+#### Session 3: AWS Pentest with AWS Continuum / Security Agent (Anh Thịnh Nguyễn)
 
-#### Domain-Driven Design (DDD)
+- Giới thiệu giải pháp rà soát mã nguồn Terraform nhằm phát hiện các cấu hình hạ tầng tiềm ẩn rủi ro bảo mật ngay trong giai đoạn phát triển.
+- Tìm hiểu cách tích hợp công cụ kiểm tra bảo mật trực tiếp vào CI/CD để tự động phát hiện và cảnh báo lỗi trước khi hợp nhất mã nguồn.
+- Khám phá cơ chế hoạt động của Security Agent.
+- Phạm vi sử dụng Security Agent trong môi trường SIT và UAT.
+- Cách thiết lập quyền truy cập thông qua IAM và kết nối Security Agent với hạ tầng nội bộ bằng VPN hoặc Internal Tunnel.
 
-- **Phương pháp 4 bước**: Xác định domain events → sắp xếp timeline → identify actors → xác định bounded contexts
-- **Case study bookstore**: Minh họa cách áp dụng DDD thực tế
-- **Context mapping**: 7 patterns tích hợp bounded contexts
+#### Session 4: Amazon Bedrock AgentCore (Anh Xuân An)
 
-#### Event-Driven Architecture
+- Khám phá các thành phần cốt lõi hỗ trợ xây dựng, triển khai và vận hành AI Agent trên nền tảng AWS với **Amazon Bedrock AgentCore**.
+- **AgentCore Runtime**: Tìm hiểu môi trường thực thi serverless cho AI Agent cùng các công cụ hỗ trợ, cơ chế sử dụng MicroVM trên Amazon EC2 Spot Instances nhằm tối ưu tài nguyên và chi phí vận hành.
+- Hệ thống quản lý bộ nhớ: Short-term Memory và Long-term Memory.
 
-- **3 patterns tích hợp**: Publish/Subscribe, Point-to-point, Streaming
-- **Lợi ích**: Loose coupling, scalability, resilience
-- **So sánh sync vs async**: Hiểu rõ trade-offs (sự đánh đổi)
+#### Session 5: Kiro Crew (Anh Khoa Kiều & Anh Nghi Danh)
 
-#### Compute Evolution
-
-- **Shared Responsibility Model**: Từ EC2 → ECS → Fargate → Lambda
-- **Serverless benefits**: No server management, auto-scaling, pay-for-value
-- **Functions vs Containers**: Criteria lựa chọn phù hợp
-
-#### Amazon Q Developer
-
-- **SDLC automation**: Từ planning đến maintenance
-- **Code transformation**: Java upgrade, .NET modernization
-- **AWS Transform agents**: VMware, Mainframe, .NET migration
+- Giới thiệu Kiro Crew trong hệ sinh thái AI của AWS.
+- Cách sử dụng Kiro cho các công việc lập trình hằng ngày và kết hợp với các phiên bản hoặc cấu hình chuyên biệt để xử lý những tác vụ phức tạp.
+- Khả năng ghi nhớ và cải thiện qua các phiên làm việc của Kiro Crew.
+- Cơ chế yêu cầu người dùng phê duyệt trước khi thực hiện các thao tác quan trọng trên hạ tầng thực tế.
+- Mở rộng khả năng thông qua Apps và Skills.
 
 ### Những Gì Học Được
 
-#### Tư Duy Thiết Kế
+#### Ứng dụng AI vào các bài toán thực tiễn
 
-- **Business-first approach**: Luôn bắt đầu từ business domain, không phải technology
-- **Ubiquitous language**: Importance của common vocabulary giữa business và tech teams
-- **Bounded contexts**: Cách identify và manage complexity trong large systems
+- Hiểu được khả năng ứng dụng Voice AI trong tự động hóa quy trình phỏng vấn và tương tác với người dùng bằng ngôn ngữ tự nhiên.
+- Tiếp cận cách sử dụng AI Security Agent để mô phỏng hành vi người dùng, tự động kiểm thử xâm nhập và phát hiện lỗ hổng bảo mật.
+- Nhận thấy tiềm năng của AI Agent trong việc hỗ trợ lập trình, rà soát mã nguồn và tự động hóa các công việc kỹ thuật.
 
-#### Kiến Trúc Kỹ Thuật
+#### Thiết kế hệ thống và tối ưu hiệu năng
 
-- **Event storming technique**: Phương pháp thực tế để mô hình hóa quy trình kinh doanh
-- Sử dụng **Event-driven communication** thay vì synchronous calls
-- **Integration patterns**: Hiểu khi nào dùng sync, async, pub/sub, streaming
-- **Compute spectrum**: Criteria chọn từ VM → containers → serverless
+- Hiểu được tầm quan trọng của việc lựa chọn kiến trúc phù hợp khi xây dựng các hệ thống AI.
+- Nhận thức được ảnh hưởng của độ trễ phản hồi đến trải nghiệm hội thoại và cách tối ưu hệ thống để duy trì tương tác tự nhiên.
+- Tìm hiểu vai trò của kiến trúc Serverless và MicroVM trong việc triển khai AI Agent với khả năng mở rộng linh hoạt.
+- Nhận thấy cần cân bằng giữa hiệu năng xử lý, khả năng mở rộng và chi phí vận hành.
 
-#### Chiến Lược Hiện Đại Hóa
+#### Quản lý và chia sẻ tài nguyên AWS tập trung
 
-- **Phased approach**: Không rush, phải có roadmap rõ ràng
-- **7Rs framework**: Nhiều con đường khác nhau tùy thuộc vào đặc điểm của mỗi ứng dụng
-- **ROI measurement**: Cost reduction + business agility
+- Hiểu cách sử dụng AWS Organizations để tổ chức và quản lý nhiều tài khoản trong cùng một tổ chức.
+- Tiếp cận AWS Resource Access Manager (RAM) trong việc chia sẻ tài nguyên giữa các tài khoản.
+- Hiểu lợi ích của việc chia sẻ VPC và subnet nhằm tập trung quản trị hạ tầng mạng, hạn chế trùng lặp tài nguyên.
+- Phân biệt vai trò của IAM Policies và Service Control Policies (SCP) trong việc phân quyền và thiết lập giới hạn quyền truy cập.
+
+
+#### Tích hợp bảo mật xuyên suốt vòng đời phát triển
+
+- Tiếp cận tư duy Shift-left Security, đưa hoạt động kiểm tra bảo mật vào giai đoạn đầu của quy trình phát triển phần mềm.
+- Hiểu cách rà soát mã nguồn Terraform để phát hiện những cấu hình hạ tầng không an toàn.
+- Tìm hiểu khả năng tích hợp công cụ bảo mật vào GitHub/GitLab Pull Request và quy trình CI/CD.
+- Nhận thức được sự cần thiết của việc phân tách môi trường SIT, UAT và Production khi thực hiện kiểm thử xâm nhập tự động.
+
+#### Xây dựng và quản lý AI Agent:
+
+- Tìm hiểu hệ sinh thái Amazon Bedrock AgentCore và vai trò của Agent Runtime trong việc thực thi AI Agent.
+- Phân biệt Short-term Memory và Long-term Memory trong quản lý ngữ cảnh và lưu trữ thông tin qua nhiều phiên tương tác.
+- Hiểu cách Memory giúp AI Agent ghi nhận thông tin và tận dụng kinh nghiệm từ những lần làm việc trước.
+- Khám phá Kiro và khả năng mở rộng chức năng thông qua Skills, hỗ trợ các tác vụ như lập trình, Code Review và kiểm tra hạ tầng.
 
 ### Ứng Dụng Vào Công Việc
 
-- **Áp dụng DDD** cho project hiện tại: Event storming sessions với business team
-- **Refactor microservices**: Sử dụng bounded contexts để identify service boundaries
-- **Implement event-driven patterns**: Thay thế một số sync calls bằng async messaging
-- **Serverless adoption**: Pilot AWS Lambda cho một số use cases phù hợp
-- **Try Amazon Q Developer**: Integrate vào development workflow để boost productivity
+- **Phát triển phần mềm**: Sử dụng AI hỗ trợ viết mã, Code Review, phân tích yêu cầu và tự động hóa các công việc lặp lại.
+- **Thiết kế hệ thống**: Lựa chọn kiến trúc phù hợp, tối ưu hiệu năng, khả năng mở rộng và chi phí AWS.
+- **Quản lý AWS**: Áp dụng AWS Organizations, RAM và IAM để quản lý tài nguyên, phân quyền truy cập hiệu quả.
+- **Bảo mật**: Tích hợp kiểm tra bảo mật vào CI/CD, phát hiện sớm lỗ hổng và kiểm thử trước khi triển khai Production.
+- **Ứng dụng AI Agent**: Khai thác AgentCore và các công cụ AI để xây dựng quy trình tự động hóa có khả năng ghi nhớ và thực thi tác vụ.
+- **Kiểm soát rủi ro**: Thiết lập quyền truy cập tối thiểu, cơ chế phê duyệt và giám sát các hành động tự động.
 
 ### Trải nghiệm trong event
 
-Tham gia workshop **“GenAI-powered App-DB Modernization”** là một trải nghiệm rất bổ ích, giúp tôi có cái nhìn toàn diện về cách hiện đại hóa ứng dụng và cơ sở dữ liệu bằng các phương pháp và công cụ hiện đại. Một số trải nghiệm nổi bật:
+Tham gia workshop **“First Cloud AI Journey: Weekly Meet Up 24/10”** là một trải nghiệm bổ ích, giúp tôi mở rộng kiến thức và có cái nhìn thực tế hơn về cách ứng dụng trí tuệ nhân tạo (AI) và các dịch vụ AWS trong phát triển, bảo mật và vận hành hệ thống. Thông qua 5 session, tôi có cơ hội tiếp cận những công nghệ mới, lắng nghe kinh nghiệm từ các diễn giả và tìm hiểu các giải pháp đang được áp dụng trong môi trường doanh nghiệp. Một số trải nghiệm nổi bật:
 
-#### Học hỏi từ các diễn giả có chuyên môn cao
-- Các diễn giả đến từ AWS và các tổ chức công nghệ lớn đã chia sẻ **best practices** trong thiết kế ứng dụng hiện đại.
-- Qua các case study thực tế, tôi hiểu rõ hơn cách áp dụng **Domain-Driven Design (DDD)** và **Event-Driven Architecture** vào các project lớn.
+#### Tiếp cận kiến thức thực tế
+- Tìm hiểu 5 chủ đề về AI, AWS, bảo mật và phát triển phần mềm.
+- Hiểu cách các công nghệ được ứng dụng trong môi trường doanh nghiệp.
+- Cập nhật xu hướng công nghệ và các giải pháp mới.
 
-#### Trải nghiệm kỹ thuật thực tế
-- Tham gia các phiên trình bày về **event storming** giúp tôi hình dung cách **mô hình hóa quy trình kinh doanh** thành các domain events.
-- Học cách **phân tách microservices** và xác định **bounded contexts** để quản lý sự phức tạp của hệ thống lớn.
-- Hiểu rõ trade-offs giữa **synchronous và asynchronous communication** cũng như các pattern tích hợp như **pub/sub, point-to-point, streaming**.
+#### Học hỏi từ diễn giả
+- Lắng nghe kinh nghiệm triển khai các giải pháp thực tế.
+- Tìm hiểu những thách thức kỹ thuật thường gặp.
+- Tiếp thu cách tiếp cận và giải quyết vấn đề từ các chuyên gia.
 
-#### Ứng dụng công cụ hiện đại
-- Trực tiếp tìm hiểu về **Amazon Q Developer**, công cụ AI hỗ trợ SDLC từ lập kế hoạch đến maintenance.
-- Học cách **tự động hóa code transformation** và pilot serverless với **AWS Lambda**, từ đó nâng cao năng suất phát triển.
+#### Quan sát demo trực tiếp
+- Theo dõi cách Voice AI và AI Agent hoạt động.
+- Quan sát các giải pháp tự động kiểm tra bảo mật.
+- Hiểu rõ hơn khả năng ứng dụng của công nghệ qua các tình huống thực tế.
+-
+#### Mở rộng tư duy công nghệ
+- Nhận thức rõ hơn vai trò của AI trong phát triển phần mềm.
+- Hiểu tầm quan trọng của bảo mật, hiệu năng và chi phí vận hành.
+- Nhận thấy sự cần thiết của việc kết hợp AI với sự kiểm soát của con người.
 
-#### Kết nối và trao đổi
-- Workshop tạo cơ hội trao đổi trực tiếp với các chuyên gia, đồng nghiệp và team business, giúp **nâng cao ngôn ngữ chung (ubiquitous language)** giữa business và tech.
-- Qua các ví dụ thực tế, tôi nhận ra tầm quan trọng của **business-first approach**, luôn bắt đầu từ nhu cầu kinh doanh thay vì chỉ tập trung vào công nghệ.
+#### Giao lưu và kết nối:
+- Gặp gỡ những người có cùng mối quan tâm về công nghệ.
+- Trao đổi kiến thức và chia sẻ góc nhìn.
+- Mở rộng cơ hội học hỏi và kết nối trong lĩnh vực công nghệ.
+
+#### Định hướng phát triển bản thân:
+- Có thêm động lực nghiên cứu và trải nghiệm công nghệ mới.
+- Chủ động thực hành các dịch vụ AWS.
+- Vận dụng kiến thức từ event vào dự án cá nhân và công việc thực tế.
 
 #### Bài học rút ra
-- Việc áp dụng DDD và event-driven patterns giúp giảm **coupling**, tăng **scalability** và **resilience** cho hệ thống.
-- Chiến lược hiện đại hóa cần **phased approach** và đo lường **ROI**, không nên vội vàng chuyển đổi toàn bộ hệ thống.
-- Các công cụ AI như Amazon Q Developer có thể **boost productivity** nếu được tích hợp vào workflow phát triển hiện tại.
+- Ứng dụng AI hiệu quả: AI không chỉ hỗ trợ trả lời câu hỏi mà còn có thể thực hiện các tác vụ cụ thể, tự động hóa quy trình và nâng cao năng suất làm việc.
+- Tư duy thiết kế hệ thống: Cần lựa chọn kiến trúc và dịch vụ AWS phù hợp, cân bằng giữa hiệu năng, khả năng mở rộng và chi phí.
+- Ưu tiên bảo mật: Bảo mật cần được tích hợp xuyên suốt quá trình phát triển, từ viết mã, kiểm thử đến triển khai và vận hành.
+- Kiểm soát và quản trị: Áp dụng nguyên tắc Least Privilege, phân quyền hợp lý và thiết lập cơ chế giám sát để hạn chế rủi ro.
+- Không phụ thuộc hoàn toàn vào AI: AI là công cụ hỗ trợ nâng cao hiệu quả công việc, nhưng con người vẫn cần kiểm tra, đánh giá và đưa ra quyết định đối với những tác vụ quan trọng.
+- Không ngừng học hỏi: Chủ động cập nhật công nghệ mới, thực hành và đánh giá khả năng áp dụng vào các dự án thực tế.
 
 #### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh của các bạn tại đây
+* Thêm các hình ảnh
 > Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
