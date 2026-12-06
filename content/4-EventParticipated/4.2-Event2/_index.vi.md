@@ -10,10 +10,10 @@ pre: " <b> 4.2. </b> "
 
 ### Mục Đích Của Sự Kiện
 
-- Chia sẻ best practices trong thiết kế ứng dụng hiện đại
-- Giới thiệu phương pháp DDD và event-driven architecture
-- Hướng dẫn lựa chọn compute services phù hợp
-- Giới thiệu công cụ AI hỗ trợ development lifecycle
+- Chia sẻ kiến trúc và kinh nghiệm triển khai Voice AI tiếng Việt trên nền tảng AWS.
+- Hướng dẫn quản lý và chia sẻ tài nguyên tập trung giữa nhiều tài khoản với AWS Resource Access Manager (RAM).
+- Giới thiệu giải pháp kiểm thử bảo mật tự động (Security Agent) và tích hợp bảo mật vào quy trình CI/CD.
+- Khám phá nền tảng xây dựng, vận hành AI Agent với Amazon Bedrock AgentCore và công cụ hỗ trợ lập trình Kiro Crew.
 
 ### Danh Sách Diễn Giả
 

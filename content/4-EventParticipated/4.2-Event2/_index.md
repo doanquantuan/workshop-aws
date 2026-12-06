@@ -10,10 +10,10 @@ pre: " <b> 4.2. </b> "
 
 ### Event Objectives
 
-- Share best practices in modern application design.
-- Introduce Domain-Driven Design (DDD) and event-driven architecture.
-- Guide the selection of appropriate compute services.
-- Introduce AI tools supporting the development lifecycle.
+- Share architecture and practical experience in building a Vietnamese Voice AI contact center on AWS.
+- Guide centralized resource management and sharing across multiple accounts using AWS Resource Access Manager (RAM).
+- Introduce automated security testing solutions (Security Agent) and integrating security into CI/CD pipelines.
+- Explore building and operating AI Agents with Amazon Bedrock AgentCore and AI-assisted development with Kiro Crew.
 
 ### Speakers
 
