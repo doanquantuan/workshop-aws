@@ -93,6 +93,19 @@
                 href="http://localhost:1313/vi/4-eventparticipated/4.2-event2/"
                 />
   </url><url>
+    <loc>http://localhost:1313/vi/4-eventparticipated/4.3-event3/</loc>
+    <lastmod>2024-01-01T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="http://localhost:1313/4-eventparticipated/4.3-event3/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="http://localhost:1313/vi/4-eventparticipated/4.3-event3/"
+                />
+  </url><url>
     <loc>http://localhost:1313/vi/5-workshop/5.1-workshop-overview/</loc>
     <lastmod>2024-01-01T00:00:00+00:00</lastmod>
     <xhtml:link

@@ -6,105 +6,135 @@ chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+# Serverless Ticketing Platform on AWS
+## An AWS Serverless Solution for Event Ticketing and Real-Time Check-In
 
 ### 1. Executive Summary
-The IoT Weather Platform is designed for the ITea Lab team in Ho Chi Minh City to enhance weather data collection and analysis. It supports up to 5 weather stations, with potential scalability to 10-15, utilizing Raspberry Pi edge devices with ESP32 sensors to transmit data via MQTT. The platform leverages AWS Serverless services to deliver real-time monitoring, predictive analytics, and cost efficiency, with access restricted to 5 lab members via Amazon Cognito.
+The Ticketing Platform is designed for the *AWSolution* team to enhance ticket sales, issuance, and access control at events. The platform serves approximately 100 to 200 users at a workshop scale, with the ability to scale up to tens of thousands of bookings per month using AWS Serverless services. Customers book tickets and receive QR codes via email, staff check in attendees using a phone or laptop, and access is separated between Customer and Staff/Admin roles through Amazon Cognito.
 
 ### 2. Problem Statement
-### What’s the Problem?
-Current weather stations require manual data collection, becoming unmanageable with multiple units. There is no centralized system for real-time data or analytics, and third-party platforms are costly and overly complex.
+*Current Problem*
+Small and medium-sized events often sell tickets using forms or spreadsheets and check in attendees with manual lists. This approach cannot control ticket inventory when multiple people book simultaneously, making it easy to oversell, difficult to detect reused or counterfeit tickets, and requiring manual information delivery to each customer. Third-party ticketing platforms typically charge per-ticket fees and are hard to customize.
 
-### The Solution
-The platform uses AWS IoT Core to ingest MQTT data, AWS Lambda and API Gateway for processing, Amazon S3 for storage (including a data lake), and AWS Glue Crawlers and ETL jobs to extract, transform, and load data from the S3 data lake to another S3 bucket for analysis. AWS Amplify with Next.js provides the web interface, and Amazon Cognito ensures secure access. Similar to Thingsboard and CoreIoT, users can register new devices and manage connections, though this platform operates on a smaller scale and is designed for private use. Key features include real-time dashboards, trend analysis, and low operational costs.
+*Solution*
+The platform uses Amazon S3 and Amazon CloudFront (with AWS WAF) to serve the website, Amazon Cognito for authentication and authorization, Amazon API Gateway and AWS Lambda for business logic, and Amazon DynamoDB to store events, bookings, and tickets. Deducting ticket inventory and creating a booking are performed within a single conditional DynamoDB transaction, preventing overselling. Ticket issuance and notifications run asynchronously via Amazon SQS (with a dead-letter queue), Amazon SNS, and Amazon SES. Check-in uses conditional updates so each ticket can only be used once. Key features include concurrency-safe ticket booking, single-use QR tickets, confirmation emails, role-based access control, monitoring, and low operational costs.
 
-### Benefits and Return on Investment
-The solution establishes a foundational resource for lab members to develop a larger IoT platform, serving as a study resource, and provides a data foundation for AI enthusiasts for model training or analysis. It reduces manual reporting for each station via a centralized platform, simplifying management and maintenance, and improves data reliability. Monthly costs are $0.66 USD per the AWS Pricing Calculator, with a 12-month total of $7.92 USD. All IoT equipment costs are covered by the existing weather station setup, eliminating additional development expenses. The break-even period of 6-12 months is achieved through significant time savings from reduced manual work.
+*Benefits and Return on Investment (ROI)*
+The solution establishes a foundation for extending into payments, event management, or multi-event support, while also serving as reusable workshop material for other teams. The platform reduces manual effort in ticket sales and check-in, preventing overselling and ticket reuse. Estimated monthly costs are around $1.2 to $1.5 USD, or approximately $15 to $18 USD for 12 months (initial estimate). There are no hardware costs since check-in uses existing phones or laptops. With no upfront investment, benefits are realized from the very first event.
 
 ### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
+The platform adopts a five-tier AWS Serverless architecture: Client, Frontend and Edge (with Cognito), Application, Data and Messaging, and Monitoring and Audit. Users sign in via Cognito, load the website from S3 through CloudFront, and call APIs through CloudFront as well. API Gateway validates the JWT and routes requests to Lambda; data is stored in DynamoDB, while ticket issuance and notifications run asynchronously via SQS and SNS.
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+![Ticketing Platform Architecture](/images/2-Proposal/architecture.jpg)
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
 
-### AWS Services Used
-- **AWS IoT Core**: Ingests MQTT data from 5 stations, scalable to 15.
-- **AWS Lambda**: Processes data and triggers Glue jobs (two functions).
-- **Amazon API Gateway**: Facilitates web app communication.
-- **Amazon S3**: Stores raw data in a data lake and processed outputs (two buckets).
-- **AWS Glue**: Crawlers catalog data, and ETL jobs transform and load it.
-- **AWS Amplify**: Hosts the Next.js web interface.
-- **Amazon Cognito**: Secures access for lab users.
+*AWS Services Used*
+- *Amazon CloudFront*: Serves the website and routes `/bookings`, `/checkin` to the API (1 distribution).
+- *AWS WAF*: Basic protection and rate limiting, attached to CloudFront.
+- *Amazon S3*: Hosts the website (1 private bucket) and CloudTrail logs (1 bucket).
+- *Amazon Cognito*: Sign-in, sign-up, and 3 groups: customer, staff, admin (1 user pool).
+- *Amazon API Gateway*: HTTP API with a JWT authorizer (2 routes).
+- *AWS Lambda*: Booking, Check-in, Ticket, and Notification (4 functions).
+- *Amazon DynamoDB*: Events, Bookings, and Tickets (3 tables, on-demand).
+- *Amazon SQS*: Ticket issuance queue and dead-letter queue (2 queues).
+- *Amazon SNS*: Ticket issued notifications and operational alerts (2 topics).
+- *Amazon SES*: Sends emails containing ticket codes.
+- *AWS KMS*: Customer-managed key encrypting DynamoDB, SQS, SNS, and SSM (1 key).
+- *AWS Systems Manager Parameter Store*: Stores the origin header secret (1 SecureString parameter).
+- *Amazon CloudWatch*: 9 alarms and 1 dashboard.
+- *AWS CloudTrail*: Records management API calls (1 trail).
+- *AWS IAM*: Dedicated role per Lambda and an admin role with MFA.
 
-### Component Design
-- **Edge Devices**: Raspberry Pi collects and filters sensor data, sending it to IoT Core.
-- **Data Ingestion**: AWS IoT Core receives MQTT messages from the edge devices.
-- **Data Storage**: Raw data is stored in an S3 data lake; processed data is stored in another S3 bucket.
-- **Data Processing**: AWS Glue Crawlers catalog the data, and ETL jobs transform it for analysis.
-- **Web Interface**: AWS Amplify hosts a Next.js app for real-time dashboards and analytics.
-- **User Management**: Amazon Cognito manages user access, allowing up to 5 active accounts.
+*Component Design*
+- *Client*: Customers and Staff/Admin use a browser-based web app (HTML, JavaScript).
+- *Frontend and Edge*: CloudFront, WAF, and S3 serve and protect the website; Cognito operates separately for authentication.
+- *API*: API Gateway validates JWTs and enforces rate limiting.
+- *Business Logic*: Booking Lambda (ticket booking), Check-in Lambda (ticket validation), Ticket Lambda (ticket issuance), Notification Lambda (email delivery).
+- *Data and Queues*: DynamoDB stores data; SQS handles ticket issuance; SNS distributes notifications; DLQ holds failed messages.
+- *Shared*: KMS, SSM, CloudWatch, CloudTrail, IAM.
+
+*Core Processing Flows*
+- Sign-in: The browser loads the website from CloudFront (reading from S3), redirects to Cognito Managed Login, receives an authorization code, and exchanges it for tokens using PKCE.
+- Booking: The browser calls `POST /bookings` through CloudFront with a JWT. API Gateway validates the JWT, Booking Lambda writes to DynamoDB via a transaction (deducting tickets and creating the booking) and sends a message to SQS. Ticket Lambda creates the ticket and publishes to SNS, and Notification Lambda sends an email via SES. Messages that fail beyond the allowed retry count are moved to the DLQ.
+- *Check-in*: Staff select an event, scan a QR code, or enter a ticket code. Check-in Lambda verifies the user's permission group and conditionally updates the ticket from `ISSUED` to `USED`, returning valid, already used, or invalid.
 
 ### 4. Technical Implementation
-**Implementation Phases**
-This project has two parts—setting up weather edge stations and building the weather platform—each following 4 phases:
-- Build Theory and Draw Architecture: Research Raspberry Pi setup with ESP32 sensors and design the AWS serverless architecture (1 month pre-internship)
-- Calculate Price and Check Practicality: Use AWS Pricing Calculator to estimate costs and adjust if needed (Month 1).
-- Fix Architecture for Cost or Solution Fit: Tweak the design (e.g., optimize Lambda with Next.js) to stay cost-effective and usable (Month 2).
-- Develop, Test, and Deploy: Code the Raspberry Pi setup, AWS services with CDK/SDK, and Next.js app, then test and release to production (Months 2-3).
+*Implementation Phases*
+The project consists of 4 phases over 4 weeks:
+1. *Research and Architecture Design (Week 1)*: Finalize requirements, design the data model (three tables, keys, indexes), draw the AWS architecture diagram, prepare the account (MFA, Budgets, Region), and set up Cognito. Use the AWS Pricing Calculator to estimate and adjust costs.
+2. *Architecture Refinement for Cost and Solution Fit (Week 2)*: Choose HTTP API over REST API, omit VPC to avoid NAT Gateway and endpoint costs, and use SQS Standard with idempotent writes instead of FIFO.
+3. *System Build and Integration (Week 3)*: Deploy AWS services including DynamoDB, SQS, SNS, SES, Lambda, API Gateway, CloudFront, WAF, S3, and KMS. Develop the website, implement business logic, integrate Cognito authentication, and connect components according to the designed architecture.
+4. *Testing, Refinement, and Deployment (Week 4)*: Test end-to-end business flows, verify duplicate handling, authentication and authorization, security, and error handling. Set up CloudWatch and CloudTrail for system monitoring and auditing, evaluate actual costs, and finalize deployment documentation.
 
-**Technical Requirements**
-- Weather Edge Station: Sensors (temperature, humidity, rainfall, wind speed), a microcontroller (ESP32), and a Raspberry Pi as the edge device. Raspberry Pi runs Raspbian, handles Docker for filtering, and sends 1 MB/day per station via MQTT over Wi-Fi.
-- Weather Platform: Practical knowledge of AWS Amplify (hosting Next.js), Lambda (minimal use due to Next.js), AWS Glue (ETL), S3 (two buckets), IoT Core (gateway and rules), and Cognito (5 users). Use AWS CDK/SDK to code interactions (e.g., IoT Core rules to S3). Next.js reduces Lambda workload for the fullstack web app.
+*Scope*
+- *In Scope*: sign-in, ticket booking, QR code viewing, check-in, confirmation emails, security, monitoring, and documentation.
+- *Out of Scope (Future Phases)*: payments, ticket refunds or cancellations, seat selection, event management UI, event listing and booking lookup APIs, custom domain and moving SES out of sandbox, VPC, multi-region, CI/CD.
+
+*Technical Requirements*
+- *Frontend*: HTML and JavaScript web pages, Cognito Managed Login with PKCE, QR code generation and camera-based QR scanning, token storage in `sessionStorage`, no password handling.
+- *Backend*: AWS Lambda (Python, `arm64` architecture) using `boto3`; DynamoDB `TransactWriteItems` transactions; SQS Lambda trigger with per-message failure reporting (`batchItemFailures`); idempotency via conditional writes.
+- *Security*: Least-privilege IAM per resource, MFA-enforced admin role; customer-managed KMS key; no hard-coded credentials (secrets stored in SSM SecureString, secret scanning before pushing to GitHub).
+- *Tools*: AWS Management Console, CloudShell, and AWS CLI for deployment; GitHub (with secret scanning enabled) for source code hosting.
+
+*Acceptance Criteria*
+1. Concurrent booking requests exceeding remaining ticket count: tickets sold never exceed remaining inventory.
+2. Resending the same `bookingId` does not deduct tickets a second time.
+3. After booking, the ticket is created in DynamoDB and the customer receives an email with the ticket code.
+4. Check-in: first scan is valid, second scan reports already used, wrong-event ticket reports invalid; customer accounts calling check-in are denied.
+5. Direct calls to API Gateway (bypassing CloudFront) are rejected.
+6. Failed messages are routed to the DLQ and an alarm sends an alert email.
+7. No credentials remain in code or the repository; IAM Access Analyzer reports no overly permissive warnings.
 
 ### 5. Timeline & Milestones
-**Project Timeline**
-- Pre-Internship (Month 0): 1 month for planning and old station review.
-- Internship (Months 1-3): 3 months.
-    - Month 1: Study AWS and upgrade hardware.
-    - Month 2: Design and adjust architecture.
-    - Month 3: Implement, test, and launch.
-- Post-Launch: Up to 1 year for research.
+- *Week 1*: Analysis, data and architecture design, account setup, Cognito and test user creation. Milestone M1: design approved, Cognito sign-in working.
+- *Week 2*: Create DynamoDB and test transactions; SQS, DLQ, SNS, SES; four Lambda functions with least-privilege IAM roles. Milestone M2: booking, ticket issuance, and email working at the backend level.
+- *Week 3*: API Gateway with JWT authorizer; S3, CloudFront, WAF; origin header and SSM; KMS; finalize website. Milestone M3: full flow runs through the website and CloudFront, API cannot be accessed directly.
+- *Week 4*: CloudWatch alarms and dashboard; CloudTrail; concurrency testing; tighten IAM and MFA admin role; clean up test data; write documentation and prepare demo; recalculate costs with AWS Pricing Calculator. Milestone M4: acceptance criteria met, ready for demo.
+- *Post-Deployment*: Clean up resources to avoid ongoing charges; explore extensions (payments, event management, custom domain).
 
 ### 6. Budget Estimation
-You can find the budget estimation on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01).
-Or you can download the [Budget Estimation File](../attachments/budget_estimation.pdf).
+You can view the cost estimate on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01)
+Or download the [budget estimation file](../attachments/budget_estimation.pdf).
 
-### Infrastructure Costs
-- AWS Services:
-    - AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-    - S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-    - Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-    - AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-    - Amazon API Gateway: $0.01/month (2,000 requests).
-    - AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-    - AWS Glue Crawlers: $0.07/month (1 crawler).
-    - MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
+*Infrastructure Costs*
+- AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
+- S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
+- Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
+- AWS Amplify: $0.35/month (256 MB, 500 ms requests).
+- Amazon API Gateway: $0.01/month (2,000 requests).
+- AWS Glue ETL Jobs: $0.02/month (2 DPUs).
+- AWS Glue Crawlers: $0.07/month (1 crawler).
+- MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
 
-Total: $0.7/month, $8.40/12 months
-
-- Hardware: $265 one-time (Raspberry Pi 5 and sensors).
+*Total*: $0.7/month, $8.40/12 months
+- *Hardware*: $265 one-time (Raspberry Pi 5 and sensors).
 
 ### 7. Risk Assessment
-#### Risk Matrix
-- Network Outages: Medium impact, medium probability.
-- Sensor Failures: High impact, low probability.
-- Cost Overruns: Medium impact, low probability.
-
-#### Mitigation Strategies
-- Network: Local storage on Raspberry Pi with Docker.
-- Sensors: Regular checks and spares.
-- Cost: AWS budget alerts and optimization.
-
-#### Contingency Plans
-- Revert to manual methods if AWS fails.
-- Use CloudFormation for cost-related rollbacks.
+*Risk Matrix*
+- Cost overrun: Medium impact, low probability.
+- Credential exposure (origin header, test user passwords): High impact, low probability.
+- Misconfigured IAM or KMS causing `AccessDenied` errors: Medium impact, medium probability.
+- Loss of admin access when downgrading user permissions: High impact, low probability.
+- Booking stuck in `PENDING` state when SQS send fails: Medium impact, low probability.
+- Write contention during high-traffic sales (temporary 503 errors): Medium impact, medium probability.
+- Emails landing in spam, SES in sandbox mode: Low impact, high probability.
+- API attack or abuse, direct API calls bypassing WAF: Medium impact, low probability.
+- Schedule delay due to single-person execution: Medium impact, medium probability.
+Mitigation Strategies
+- Cost: AWS Budgets alerts, rate limiting on WAF and API Gateway, log retention policies, resource cleanup after the workshop.
+- Credentials: No hard-coding, secrets stored in SSM SecureString, no committing or screenshotting secret values, secret scanning before pushing to GitHub, periodic rotation, deleting or changing test user passwords.
+- Permissions: Grant incrementally and test immediately, inspect CloudWatch logs, use IAM Access Analyzer; test the admin role before removing old permissions.
+- Stuck bookings: Client retries with the same `bookingId`, SQS message age alarm, propose a periodic sweep Lambda in a later phase.
+- Write contention: Retry with exponential backoff using the same `bookingId`; limit quantity per booking; if scaling further, shard ticket counters.
+- Email: Verify sender and recipient addresses for the demo; for production, use a custom domain, DKIM, SPF, DMARC, and request production access.
+- Attacks: WAF, throttling, JWT, origin header validation in Lambda; Shield Standard enabled automatically with CloudFront.
+- Schedule: 4-week plan with buffer, prioritizing core flows before monitoring.
+Contingency Plans
+- Manual check-in using a ticket list exported from DynamoDB, or manual ticket code entry, if camera or network issues occur.
+- Restore DynamoDB data using point-in-time recovery if buggy code writes incorrect data.
+- Switch WAF to monitor mode if legitimate users are falsely blocked.
+- Revert to previous IAM or KMS configurations if changes cause errors; use the MFA-protected root account as an emergency fallback.
 
 ### 8. Expected Outcomes
-#### Technical Improvements:
-Real-time data and analytics replace manual processes.
-Scalable to 10-15 stations.
-#### Long-term Value
-1-year data foundation for AI research.
-Reusable for future projects.
+*Technical Improvements*: Automated booking and check-in flows with no overselling, no duplicate ticket issuance, and single-use ticket enforcement. The system can scale from workshop size to tens of thousands of bookings per month without architectural changes.
+*Long-term Value*: A reusable platform and workshop documentation set that serves as a foundation for adding payments, event management, and multi-event support in future projects.
