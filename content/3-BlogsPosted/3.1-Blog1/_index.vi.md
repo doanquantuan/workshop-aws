@@ -55,29 +55,6 @@ Tạo một **rate-based rule** giới hạn số lượng request từ cùng m�
 * Đánh dấu tin nhắn chứa từ khóa spam để duyệt thủ công.
 * Kiểm tra trường ẩn **Honeypot** (bot tự động thường điền toàn bộ các trường trong form). *Lưu ý: Honeypot chỉ là lớp bổ sung, không sử dụng như biện pháp bảo vệ duy nhất.*
 
-```python
-import re
-
-def is_spam(body):
-    # Kiểm tra trường ẩn (Honeypot)
-    if body.get("website"):
-        return True
-
-    message = body.get("message", "")
-    if not isinstance(message, str):
-        return True
-
-    # Phát hiện URL trong nội dung
-    urls = re.findall(
-        r'https?://\S+|www\.\S+',
-        message,
-        re.IGNORECASE
-    )
-    if len(urls) > 2:
-        return True
-
-    return False
-```
 
 ### Bước 4: Lưu trữ và gửi thông báo
 * **Tin nhắn hợp lệ:** Lưu vào Amazon DynamoDB kèm thời gian và địa chỉ IP, đồng thời gửi thông báo qua Amazon SES.
@@ -104,7 +81,7 @@ Sau khi áp dụng mô hình kết hợp AWS WAF và AWS Lambda, lượng reques
 
 ---
 
-## 6. Hình ảnh & Liên kết tham khảo
+## 6. Hình ảnh & Liên kết
 
 * **Hình ảnh:** blog1.png
 * **Liên kết bài viết:** https://www.facebook.com/share/p/19Xgo3yP25/

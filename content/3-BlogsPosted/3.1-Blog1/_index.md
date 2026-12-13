@@ -55,30 +55,6 @@ For spam that bypasses IP/header rules, Lambda inspects the payload before persi
 * Flag messages containing common spam keywords for manual review.
 * Check a hidden **Honeypot** field (automated bots often fill all form fields). *Note: Honeypot is a supplementary technique and should not be used as the sole defense.*
 
-```python
-import re
-
-def is_spam(body):
-    # Check hidden Honeypot field
-    if body.get("website"):
-        return True
-
-    message = body.get("message", "")
-    if not isinstance(message, str):
-        return True
-
-    # Detect URLs in message
-    urls = re.findall(
-        r'https?://\S+|www\.\S+',
-        message,
-        re.IGNORECASE
-    )
-    if len(urls) > 2:
-        return True
-
-    return False
-```
-
 ### Step 4: Storage and Notifications
 * **Valid messages:** Stored in Amazon DynamoDB with timestamp and IP address, and an email notification is sent via Amazon SES.
 * **Suspicious messages:** Stored separately or marked as `pending_review` for manual inspection to avoid losing legitimate inquiries, without triggering SES notifications.
@@ -106,5 +82,5 @@ After deployment, spam traffic reaching the application dropped significantly, r
 
 ## 6. Images & Reference Links
 
-* **Images:** `...Image...`
-* **Blog Link:** `...Link...`
+* **Images:** blog1.png
+* **Blog Link:** https://www.facebook.com/share/p/19Xgo3yP25/
