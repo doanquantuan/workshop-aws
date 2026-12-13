@@ -1,31 +1,56 @@
 ---
 title: "Blog 3"
-date: 2024-01-01
-weight: 1
+date: 2026-01-01
+weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+# COMBINING AMAZON DYNAMODB AND AMAZON OPENSEARCH SERVICE: BUILDING A SCALABLE SEARCH SYSTEM ON AWS
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+## 1. Introduction
+Modern applications often require both high-throughput data storage and flexible search capabilities (full-text, fuzzy matching, multi-criteria filtering). Rather than forcing a single database to handle everything, combining **Amazon DynamoDB** (primary business storage) with **Amazon OpenSearch Service** (search & analytics) leverages each service's strengths for better performance and scalability.
 
-Key points to know:
+---
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+## 2. Role of Each Service
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+* **Amazon DynamoDB (Primary Source of Truth):** A fully managed NoSQL (Key-Value & Document) database offering low latency and automatic scaling. Ideal for predictable access patterns via Partition Keys, Sort Keys, and Secondary Indexes, though not designed for full-text search.
+* **Amazon OpenSearch Service (Search & Analytics Engine):** Provides **Full-text Search**, **Fuzzy Search**, **Filtering**, **Relevance Scoring**, and **Aggregations**. OpenSearch returns matching document IDs, which the application then uses to fetch full records from DynamoDB.
 
-...Image...
+---
 
-...Link...
+## 3. Event-Driven Data Synchronization Architecture
 
-...Guide...
+To keep the search index updated whenever source data changes, **DynamoDB Streams** is paired with **AWS Lambda**:
+
+1. The backend creates, updates, or deletes items in **DynamoDB**.
+2. **DynamoDB Streams** captures the change events.
+3. An *idempotent* **AWS Lambda** function processes the stream, transforms the payload, and updates the **OpenSearch Index**.
+
+> **Note:** Synchronization is asynchronous (**Eventual Consistency**), meaning OpenSearch may lag slightly behind DynamoDB.
+
+---
+
+## 4. Practical Example & Key Considerations
+
+* **Job Search Platform Example:** New job postings are saved in DynamoDB and synced to OpenSearch. Candidates query OpenSearch by keyword (`Backend Developer`), location, skills, salary range, and `ACTIVE` status; the backend uses the returned `JobId` list to retrieve full details from DynamoDB.
+* **Key Considerations:**
+  * **Sync & Consistency:** Account for sync latency, implement retries/error handling, and always treat DynamoDB as the primary source of truth.
+  * **Design & Cost:** Index only search-relevant fields in OpenSearch to optimize storage, shard count, and operational costs.
+
+---
+
+## 5. Conclusion
+
+Combining DynamoDB and OpenSearch via DynamoDB Streams and AWS Lambda is an effective pattern for workloads requiring both fast NoSQL storage and advanced search, enabling loose coupling and seamless scalability on AWS.
+
+---
+
+## 6. Images & Reference Links
+
+* **Images:**
+
+![Blog 3](/images/3-BlogsPosted/blog3.png)
+
+* **Blog Link:** <https://www.facebook.com/share/p/1E9ykWosgu/>

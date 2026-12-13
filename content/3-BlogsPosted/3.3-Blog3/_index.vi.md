@@ -1,31 +1,56 @@
 ---
 title: "Blog 3"
-date: 2024-01-01
-weight: 1
+date: 2026-01-01
+weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-# SESSION POLICIES TRONG AMAZON EKS POD IDENTITY
+# KẾT HỢP AMAZON DYNAMODB VÀ AMAZON OPENSEARCH SERVICE: XÂY DỰNG HỆ THỐNG TÌM KIẾM CÓ KHẢ NĂNG MỞ RỘNG TRÊN AWS
 
-Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+## 1. Giới thiệu
+Trong các hệ thống hiện đại, nhu cầu lưu trữ dữ liệu tốc độ cao và tìm kiếm linh hoạt (toàn văn, gần đúng, lọc đa tiêu chí) đặt ra những yêu cầu khác nhau. Thay vì ép một cơ sở dữ liệu gánh mọi tác vụ, kiến trúc kết hợp **Amazon DynamoDB** (lưu trữ nghiệp vụ) và **Amazon OpenSearch Service** (tìm kiếm & phân tích) giúp tối ưu hiệu năng và khả năng mở rộng dựa trên thế mạnh riêng của từng dịch vụ.
 
-Các điểm chính cần nắm:
+---
 
-* Session policy là một IAM policy inline được chỉ định khi tạo hoặc cập nhật Pod Identity association.
-* Quyền hiệu quả = intersection (giao) giữa permissions của IAM role và session policy → session policy chỉ có thể thu hẹp, không thể mở rộng quyền.
-* Giúp tránh tình trạng over-permissioning khi reuse chung một IAM role cho nhiều workloads có nhu cầu khác nhau.
-* Hỗ trợ cả same-account và cross-account (qua IAM role chaining).
-* Giảm đáng kể số lượng IAM roles cần quản lý, tránh chạm giới hạn quota IAM trong cluster lớn.
-* Cấu hình dễ dàng qua AWS Management Console, AWS CLI hoặc AWS SDK khi tạo association giữa Kubernetes ServiceAccount và IAM role.
+## 2. Vai trò của từng dịch vụ
 
-Tính năng này đặc biệt hữu ích khi bạn có nhiều ứng dụng chạy trên cùng một IAM role nhưng cần giới hạn quyền khác nhau (ví dụ: một pod chỉ đọc S3 bucket cụ thể, pod khác chỉ gọi một số API nhất định).
+* **Amazon DynamoDB (Nguồn dữ liệu nghiệp vụ chính):** Cơ sở dữ liệu NoSQL (Key-Value & Document) được quản lý hoàn toàn, độ trễ thấp, tự động mở rộng. Phù hợp với các thao tác đọc/ghi theo Access Pattern thiết kế sẵn qua Partition Key, Sort Key và Secondary Index, nhưng không chuyên cho tìm kiếm toàn văn.
+* **Amazon OpenSearch Service (Công cụ tìm kiếm & phân tích):** Hỗ trợ **Full-text Search**, **Fuzzy Search** (tìm kiếm gần đúng), **Filtering** (lọc nhiều tiêu chí), **Relevance Scoring** (xếp hạng độ liên quan) và **Aggregations** (thống kê tổng hợp). OpenSearch trả về danh sách ID phù hợp, sau đó ứng dụng truy xuất chi tiết từ DynamoDB.
 
-...Hình ảnh...
+---
 
-...Link...
+## 3. Kiến trúc đồng bộ dữ liệu (Event-Driven)
 
-...Hướng dẫn...
+Để dữ liệu tìm kiếm luôn cập nhật khi dữ liệu gốc thay đổi, hệ thống sử dụng **DynamoDB Streams** kết hợp **AWS Lambda**:
+
+1. Backend ghi/cập nhật/xóa dữ liệu trong **DynamoDB**.
+2. **DynamoDB Streams** ghi nhận sự kiện thay đổi.
+3. **AWS Lambda** (được thiết kế *idempotent*) nhận sự kiện, chuyển đổi định dạng và cập nhật document tương ứng trên **OpenSearch Index**.
+
+> **Lưu ý:** Cơ chế này hoạt động bất đồng bộ theo mô hình **Eventual Consistency** (dữ liệu trên OpenSearch có thể trễ hơn DynamoDB một khoảng thời gian ngắn).
+
+---
+
+## 4. Ví dụ thực tế & Những vấn đề cần cân nhắc
+
+* **Ví dụ hệ thống tuyển dụng:** Khi nhà tuyển dụng đăng tin, dữ liệu lưu vào DynamoDB và đồng bộ sang OpenSearch. Ứng viên tìm kiếm theo từ khóa (`Backend Developer`), địa điểm, kỹ năng, mức lương và trạng thái `ACTIVE` trên OpenSearch; backend lấy danh sách `JobId` trả về để truy xuất chi tiết từ DynamoDB.
+* **Vấn đề cần cân nhắc:**
+  * **Đồng bộ & Nhất quán:** Chấp nhận độ trễ đồng bộ, thiết kế cơ chế retry/xử lý lỗi và luôn giữ DynamoDB làm nguồn dữ liệu gốc (Source of Truth).
+  * **Thiết kế & Chi phí:** Chỉ index các trường phục vụ tìm kiếm sang OpenSearch để tối ưu dung lượng, số lượng shard và chi phí vận hành.
+
+---
+
+## 5. Kết luận
+
+Kết hợp DynamoDB và OpenSearch thông qua DynamoDB Streams và AWS Lambda là hướng tiếp cận hiệu quả cho các hệ thống cần đồng thời lưu trữ tốc độ cao và tìm kiếm phức tạp, giúp giảm phụ thuộc trực tiếp giữa các thành phần và dễ dàng mở rộng trên AWS.
+
+---
+
+## 6. Hình ảnh & Liên kết tham khảo
+
+* **Hình ảnh:**
+
+![Blog 3](/images/3-BlogsPosted/blog3.png)
+
+* **Liên kết bài viết:** <https://www.facebook.com/share/p/1E9ykWosgu/>
