@@ -9,78 +9,35 @@ pre: " <b> 3.1. </b> "
 # BLOCKING CONTACT FORM BOTS AND SPAM WITH AWS WAF AND AWS LAMBDA
 
 ## 1. Problem Statement
-
-Public contact forms on websites are frequent targets for automated bots, resulting in thousands of spam requests per week (gambling ads, suspicious links, or meaningless messages). Beyond polluting legitimate customer data, these requests degrade server performance and incur unnecessary compute costs.
-
-The proposed solution combines **AWS WAF** to filter suspicious requests early at the edge before they reach the application, together with **AWS Lambda** for deeper content inspection on harder-to-detect cases—without forcing real users to solve CAPTCHAs on every submission.
-
-**Key Requirements:**
-* Block requests sent at abnormally high rates from a single IP address.
-* Block requests exhibiting common bot signatures (e.g., missing `User-Agent`, known automated tools).
-* Filter content containing suspicious links or common spam keywords.
-* Minimize friction for legitimate users.
+Public contact forms are frequently targeted by automated bots sending thousands of spam requests weekly, polluting customer data and wasting compute resources. The solution combines **AWS WAF** for early edge filtering with **AWS Lambda** for deeper content inspection, avoiding CAPTCHA friction for legitimate users.
 
 ---
 
-## 2. Architecture Overview
-
-The contact form processing system follows a Serverless architecture on AWS:
-
-1. **Users** submit the form to **Amazon API Gateway** (REST API).
-2. **AWS WAF Web ACL** is associated with the API Gateway stage to inspect incoming HTTP requests.
-3. Validated requests are forwarded to **AWS Lambda**.
-4. **AWS Lambda** performs deeper content checks (honeypot, URLs, keywords), stores the data in **Amazon DynamoDB**, and sends notifications via **Amazon SES**.
-5. **Amazon CloudWatch** records blocked requests for monitoring and rule tuning.
-
-> **Core Principle:** Filter as early as possible. Malicious requests blocked at the WAF layer never invoke Lambda, reducing execution costs and protecting downstream resources.
+## 2. Architecture & Flow
+1. Users submit the form to **Amazon API Gateway** (REST API).
+2. **AWS WAF Web ACL** attached to the API stage inspects incoming requests and blocks malicious traffic before Lambda is invoked.
+3. Valid requests reach **AWS Lambda** for content validation, storage in **Amazon DynamoDB**, and email notification via **Amazon SES**.
+4. **Amazon CloudWatch** logs blocked requests for monitoring and tuning.
 
 ---
 
-## 3. Implementation Steps
-
-### Step 1: Create a Web ACL in AWS WAF
-Create a Web ACL and associate it with the API Gateway stage (or CloudFront if applicable), starting with **AWS Managed Rules**:
-* **AWS Managed Rules – Common Rule Set:** Protects against common web exploits.
-* **AWS Managed Rules – Known Bad Inputs:** Blocks request patterns known to be malicious.
-* **AWS Managed Rules – Bot Control:** Identifies and blocks automated bots (incurs additional cost; evaluate before enabling).
-
-### Step 2: Configure Rate Limiting
-Create a **rate-based rule** to limit the number of requests from a single IP within a 5-minute window (e.g., 100 requests). When exceeded, WAF temporarily blocks that IP.
-* Set the threshold high enough to avoid false positives for legitimate users sharing an IP (e.g., corporate offices).
-* Start in **Count** mode for several days to observe real traffic metrics before switching to **Block**.
-
-### Step 3: Inspect Content in AWS Lambda
-For spam that bypasses IP/header rules, Lambda inspects the payload before persistence:
-* Reject messages containing too many URLs (e.g., more than 2).
-* Flag messages containing common spam keywords for manual review.
-* Check a hidden **Honeypot** field (automated bots often fill all form fields). *Note: Honeypot is a supplementary technique and should not be used as the sole defense.*
-
-### Step 4: Storage and Notifications
-* **Valid messages:** Stored in Amazon DynamoDB with timestamp and IP address, and an email notification is sent via Amazon SES.
-* **Suspicious messages:** Stored separately or marked as `pending_review` for manual inspection to avoid losing legitimate inquiries, without triggering SES notifications.
-
-### Step 5: Monitoring and Tuning
-* Enable **WAF logging** to CloudWatch Logs or Amazon S3.
-* Periodically review blocked requests to verify rule effectiveness and add exceptions or revert to `Count` mode if legitimate users are affected.
-* Use Bot Control metrics (if enabled) for finer-grained classification and tuning.
+## 3. Key Protection Layers
+* **AWS Managed Rules:** Use *Common Rule Set*, *Known Bad Inputs*, and *Bot Control* (evaluate cost) to block common web exploits and bots.
+* **Rate Limiting:** Configure a rate-based rule per IP over a 5-minute window (e.g., 100 requests); start in `Count` mode before switching to `Block` to prevent false positives.
+* **Content Inspection in Lambda:** Reject messages with excessive URLs (> 2), flag spam keywords, and check a hidden **Honeypot** field (supplementary layer only).
+* **Storage & Monitoring:** Mark suspicious submissions as `pending_review` (without triggering SES) to avoid losing real inquiries; enable WAF logging to fine-tune rules.
 
 ---
 
-## 4. Security and Cost Considerations
-
-* **AWS WAF Pricing:** Billed based on the number of Web ACLs, rules, and processed requests (managed rule groups and Bot Control carry separate fees). Estimate costs beforehand using the AWS Pricing Calculator.
-* **Defense in Depth:** Do not rely on a single layer; combining edge filtering (WAF) with application-level validation (Lambda) handles sophisticated bots more effectively.
-* **Least Privilege IAM:** Restrict the Lambda execution role strictly to writing to DynamoDB and sending emails via SES.
+## 4. Conclusion
+Combining AWS WAF and AWS Lambda significantly reduces spam traffic, lowers Lambda execution costs, and keeps the inbox focused on legitimate inquiries.
 
 ---
 
-## 5. Results
+## 5. Images & Reference Links
 
-After deployment, spam traffic reaching the application dropped significantly, reducing Lambda invocations and lowering operational costs. The inbox now receives only high-confidence legitimate inquiries while retaining borderline submissions for manual review.
+* **Images:**
 
----
+![Blog 1](/images/3-BlogsPosted/blog1.png)
 
-## 6. Images & Reference Links
-
-* **Images:** blog1.png
-* **Blog Link:** https://www.facebook.com/share/p/19Xgo3yP25/
+* **Blog Link:** <https://www.facebook.com/share/p/1HGwaeynTD/>
