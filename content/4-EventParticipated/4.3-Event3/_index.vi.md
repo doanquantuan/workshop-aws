@@ -37,3 +37,11 @@ pre: " <b> 4.3. </b> "
 - Nắm vững cách thiết lập và sử dụng **Kiro** / **Kiro CLI** trong quy trình phát triển ứng dụng thực tế.
 - Hiểu rõ hơn vai trò của AI trong vòng đời phát triển phần mềm (AI SDLC) giúp tăng năng suất và chất lượng mã nguồn.
 - Rèn luyện kỹ năng làm việc nhóm, triển khai nhanh sản phẩm trên GitHub và kết nối với cộng đồng AWS tại TP.HCM.
+
+### Hình Ảnh Sự Kiện
+
+![Check-in tại văn phòng AWS tham dự sự kiện](/images/4-EventParticipated/4.3-Event3/event3-checkin.jpg)
+
+![Giới thiệu công cụ Kiro tại sự kiện](/images/4-EventParticipated/4.3-Event3/event3-kiro-intro.jpg)
+
+![Phần chia sẻ về Kiro và AI-DLC](/images/4-EventParticipated/4.3-Event3/event3-kiro-aidlc.jpg)

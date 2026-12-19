@@ -159,6 +159,12 @@ Attending the **“First Cloud AI Journey: Weekly Meet Up 24/10”** workshop wa
 
 #### Event Photos
 
-* Add photos
+![Session 1: Hear, Think, Speak – Building a Vietnamese voice-AI contact center on AWS](/images/4-EventParticipated/4.2-Event2/event2-voice-ai.jpg)
+
+![Session 2: Multi-account resource sharing with AWS Resource Access Manager](/images/4-EventParticipated/4.2-Event2/event2-aws-ram.jpg)
+
+![Session 5: Meet your Kiro Crew – All in One Your Companion](/images/4-EventParticipated/4.2-Event2/event2-kiro-crew.jpg)
+
+![Checking in at Weekly Meet Up 24/10](/images/4-EventParticipated/4.2-Event2/event2-checkin.jpg)
 
 > Overall, the event not only provided technical knowledge but also helped shift my mindset on application design, system modernization, and more effective cross-team collaboration.

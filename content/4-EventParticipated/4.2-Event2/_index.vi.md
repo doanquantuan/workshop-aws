@@ -152,5 +152,13 @@ Tham gia workshop **“First Cloud AI Journey: Weekly Meet Up 24/10”** là m�
 - Không ngừng học hỏi: Chủ động cập nhật công nghệ mới, thực hành và đánh giá khả năng áp dụng vào các dự án thực tế.
 
 #### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh
+
+![Session 1: Hear, Think, Speak – Xây dựng hệ thống Voice AI tiếng Việt trên AWS](/images/4-EventParticipated/4.2-Event2/event2-voice-ai.jpg)
+
+![Session 2: Chia sẻ tài nguyên đa tài khoản với AWS Resource Access Manager](/images/4-EventParticipated/4.2-Event2/event2-aws-ram.jpg)
+
+![Session 5: Giới thiệu Kiro Crew – All in One Your Companion](/images/4-EventParticipated/4.2-Event2/event2-kiro-crew.jpg)
+
+![Check-in tham dự Weekly Meet Up 24/10](/images/4-EventParticipated/4.2-Event2/event2-checkin.jpg)
+
 > Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.

@@ -135,6 +135,10 @@ Attending the **“Fireside Chat with Dr. Werner”** workshop was a rewarding e
 
 #### Event Photos
 
-* Add photos
+![Fireside chat with Dr. Werner Vogels event screen](/images/4-EventParticipated/4.1-Event1/event1-banner.jpg)
+
+![Fireside chat session with Dr. Werner Vogels](/images/4-EventParticipated/4.1-Event1/event1-fireside-chat.png)
+
+![Checking in at the AWS office for the event](/images/4-EventParticipated/4.1-Event1/event1-checkin.jpg)
 
 > Overall, the event not only provided technical knowledge but also helped shift my mindset on application design, system modernization, and more effective cross-team collaboration.

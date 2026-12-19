@@ -37,3 +37,11 @@ pre: " <b> 4.3. </b> "
 - Gained practical experience setting up and using **Kiro** and **Kiro CLI** in real application development.
 - Understood how AI fits into the Software Development Lifecycle (AI SDLC) to boost productivity and code quality.
 - Strengthened teamwork, rapid prototyping on GitHub, and networking with the AWS community in Ho Chi Minh City.
+
+### Event Photos
+
+![Checking in at the AWS office for the event](/images/4-EventParticipated/4.3-Event3/event3-checkin.jpg)
+
+![Introduction to Kiro at the Watch and Build Party](/images/4-EventParticipated/4.3-Event3/event3-kiro-intro.jpg)
+
+![Kiro and AI-DLC presentation session](/images/4-EventParticipated/4.3-Event3/event3-kiro-aidlc.jpg)

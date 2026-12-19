@@ -133,5 +133,11 @@ Tham gia workshop **“Fireside Chat with Dr. Werner”** là một trải nghi�
 - Đừng làm việc chỉ vì công nghệ. Hãy luôn nhớ mục tiêu cuối cùng là phục vụ con người. Dù công việc của bạn có thể vô hình với người dùng cuối, sự chính trực trong thực thi và vận hành chính là chìa khóa tạo nên ý nghĩa sự nghiệp.
 
 #### Một số hình ảnh khi tham gia sự kiện
-* Thêm các hình ảnh
+
+![Sự kiện Fireside chat with Dr. Werner Vogels](/images/4-EventParticipated/4.1-Event1/event1-banner.jpg)
+
+![Buổi trò chuyện cùng Tiến sĩ Werner Vogels](/images/4-EventParticipated/4.1-Event1/event1-fireside-chat.png)
+
+![Check-in tham dự sự kiện tại văn phòng AWS](/images/4-EventParticipated/4.1-Event1/event1-checkin.jpg)
+
 > Tổng thể, sự kiện không chỉ cung cấp kiến thức kỹ thuật mà còn giúp tôi thay đổi cách tư duy về thiết kế ứng dụng, hiện đại hóa hệ thống và phối hợp hiệu quả hơn giữa các team.
