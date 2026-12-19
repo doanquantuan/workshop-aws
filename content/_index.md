@@ -19,15 +19,15 @@ chapter: false
 
 &emsp; **Major:** Information Technology
 
-&emsp; **Class:** AWS082025
+&emsp; **Class:** 23110ST1A
 
 &emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
 
 &emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Internship Duration:** From 01/10/2025 to 01/01/2025
+&emsp; **Internship Duration:** From 01/10/2026 to 20/12/2026
 
-![Your profile picture](/images/avatar.png)
+![Profile picture - Doan Quan Tuan](/images/avatar.jpg)
 
 ### Report Content
 

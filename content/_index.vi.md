@@ -17,15 +17,15 @@ chapter: false
 
 &emsp; **Ngành:** Công nghệ thông tin
 
-&emsp; **Lớp:** AWS082025
+&emsp; **Lớp:** 23110ST1A
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 
 &emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Thời gian thực tập:** Từ ngày 01/10/2026 đến ngày 01/01/2027
+&emsp; **Thời gian thực tập:** Từ ngày 01/10/2026 đến ngày 20/12/2027
 
-![Ảnh đại diện của bạn](/images/avatar.png)
+![Ảnh đại diện - Đoàn Quân Tuấn](/images/avatar.jpg)
 
 
 
