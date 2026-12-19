@@ -1,6 +1,6 @@
 ---
 title : "Tạo topic SNS và kiểm thử"
-date : 2024-01-01
+date : 2026-12-18
 weight : 2
 chapter : false
 pre : " <b> 5.5.2 </b> "
@@ -29,11 +29,11 @@ Topic gửi thông báo vé:
 
 3. Mở email nhận được và bấm **Confirm subscription**. Trạng thái trong Console phải chuyển sang **Confirmed**.
 
-Không bật mã hóa (SSE) cho topic `ticketing-ops-alerts`. Nếu bật với khóa do AWS quản lý, CloudWatch alarm sẽ không publish được vào topic. Phần mã hóa bằng khóa KMS riêng sau, khi đó sửa policy khóa đồng thời.
+Không bật mã hóa (SSE) cho topic ticketing-ops-alerts. Nếu bật với khóa do AWS quản lý, CloudWatch alarm sẽ không publish được vào topic. Phần mã hóa bằng khóa KMS riêng sau, khi đó sửa policy khóa đồng thời.
 Chưa tạo subscription cho Notification Lambda, vì Lambda chưa tồn tại. Khi tạo Lambda, ta thêm trigger SNS và Console sẽ tự cấp quyền.
 
 #### Kiểm tra SNS
-1. Trong topic `ticketing-ticket-issued`, chọn **Create subscription** với Protocol **Email** và email của bạn, rồi xác nhận qua email.
+1. Trong topic ticketing-ticket-issued, chọn **Create subscription** với Protocol **Email** và email của bạn, rồi xác nhận qua email.
 2. Chọn **Publish message**, nhập **Subject Test** và Body bất kỳ, chọn **Publish**.
 
 ![publish-message](/images/5-Workshop/5.5-SQS-DLQ-SNS/publish-message.png)

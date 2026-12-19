@@ -96,18 +96,22 @@ The project consists of 4 phases over 4 weeks:
 You can view the cost estimate on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01)
 Or download the [budget estimation file](../attachments/budget_estimation.pdf).
 
-*Infrastructure Costs*
-- AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-- S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-- Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-- AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-- Amazon API Gateway: $0.01/month (2,000 requests).
-- AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-- AWS Glue Crawlers: $0.07/month (1 crawler).
-- MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
+*Infrastructure Costs (estimated at workshop scale: 100–200 users, Singapore ap-southeast-1)*
+- AWS KMS (1 Customer Managed Key): $1.00/month (monthly key fee; API requests within the free tier).
+- Amazon CloudFront & AWS WAF (Free flat-rate plan): $0.00/month (1M requests, 100 GB data transfer, up to 5 security rules).
+- Amazon S3 (1 static website bucket + 1 CloudTrail logs bucket): ~$0.05/month (under 1 GB storage and a few thousand requests).
+- Amazon Cognito (1 User Pool, Essentials tier): $0.00/month (free tier covers up to 10,000 MAUs/month).
+- Amazon API Gateway (HTTP API): ~$0.01/month (a few thousand requests/month).
+- AWS Lambda (4 Python arm64 functions): $0.00/month (within the 1M requests/month Free Tier).
+- Amazon DynamoDB (3 tables, On-demand mode): ~$0.05/month (workshop-scale storage and read/write volume).
+- Amazon SQS (2 queues) & Amazon SNS (2 topics): $0.00/month (within the 1M requests/month Free Tier).
+- Amazon SES (ticket confirmation emails): ~$0.02/month (100–200 emails/month).
+- AWS Systems Manager Parameter Store (1 Standard SecureString parameter): $0.00/month.
+- Amazon CloudWatch (9 alarms, 1 dashboard, 1-month log retention): ~$0.10/month (alarms and dashboard within the Free Tier; minor log ingestion/storage cost).
+- AWS CloudTrail (1 Management events trail): $0.00/month (first copy of management events is free; S3 storage counted above).
 
-*Total*: $0.7/month, $8.40/12 months
-- *Hardware*: $265 one-time (Raspberry Pi 5 and sensors).
+*Total*: ~$1.23/month (estimated $1.20–$1.50/month, or $15–$18/12 months).
+- *Hardware*: $0 (no hardware investment required; staff check in using existing smartphones or laptops).
 
 ### 7. Risk Assessment
 *Risk Matrix*

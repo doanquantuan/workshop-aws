@@ -96,18 +96,22 @@ Dự án gồm 4 giai đoạn trong 4 tuần:
 Có thể xem chi phí trên [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01)
 Hoặc tải [tệp ước tính ngân sách](../attachments/budget_estimation.pdf).
 
-*Chi phí hạ tầng*
-- AWS Lambda: 0,00 USD/tháng (1.000 request, 512 MB lưu trữ).
-- S3 Standard: 0,15 USD/tháng (6 GB, 2.100 request, 1 GB quét).
-- Truyền dữ liệu: 0,02 USD/tháng (1 GB vào, 1 GB ra).
-- AWS Amplify: 0,35 USD/tháng (256 MB, request 500 ms).
-- Amazon API Gateway: 0,01 USD/tháng (2.000 request).
-- AWS Glue ETL Jobs: 0,02 USD/tháng (2 DPU).
-- AWS Glue Crawlers: 0,07 USD/tháng (1 crawler).
-- MQTT (IoT Core): 0,08 USD/tháng (5 thiết bị, 45.000 tin nhắn).
+*Chi phí hạ tầng (ước tính ở quy mô workshop 100–200 người dùng, Region Singapore ap-southeast-1)*
+- AWS KMS (1 Customer Managed Key): 1,00 USD/tháng (phí duy trì khóa; lời gọi API nằm trong hạn mức miễn phí).
+- Amazon CloudFront & AWS WAF (gói Free flat-rate): 0,00 USD/tháng (1 triệu request, 100 GB băng thông, tối đa 5 security rule).
+- Amazon S3 (1 bucket website tĩnh + 1 bucket log CloudTrail): ~0,05 USD/tháng (dưới 1 GB lưu trữ và vài nghìn request).
+- Amazon Cognito (1 User Pool gói Essentials): 0,00 USD/tháng (miễn phí dưới 10.000 người dùng hoạt động/tháng).
+- Amazon API Gateway (HTTP API): ~0,01 USD/tháng (vài nghìn request/tháng).
+- AWS Lambda (4 hàm Python arm64): 0,00 USD/tháng (nằm trong Free Tier 1 triệu request/tháng).
+- Amazon DynamoDB (3 bảng chế độ On-demand): ~0,05 USD/tháng (lượng đọc/ghi và lưu trữ ở quy mô workshop).
+- Amazon SQS (2 hàng đợi) & Amazon SNS (2 topic): 0,00 USD/tháng (nằm trong Free Tier 1 triệu request/tháng).
+- Amazon SES (gửi email xác nhận vé): ~0,02 USD/tháng (100–200 email/tháng).
+- AWS Systems Manager Parameter Store (1 tham số Standard SecureString): 0,00 USD/tháng.
+- Amazon CloudWatch (9 alarm, 1 dashboard, lưu log 1 tháng): ~0,10 USD/tháng (alarm và dashboard nằm trong Free Tier; phát sinh nhỏ ở log).
+- AWS CloudTrail (1 trail Management events): 0,00 USD/tháng (bản sao đầu tiên miễn phí, lưu trữ tính chung ở S3).
 
-*Tổng*: 0,7 USD/tháng, 8,40 USD/12 tháng
-- *Phần cứng*: 265 USD một lần (Raspberry Pi 5 và cảm biến).
+*Tổng*: ~1,23 USD/tháng (ước tính khoảng 1,2 – 1,5 USD/tháng, tương đương 15 – 18 USD/12 tháng).
+
 
 ### 7. Đánh giá rủi ro
 *Ma trận rủi ro*

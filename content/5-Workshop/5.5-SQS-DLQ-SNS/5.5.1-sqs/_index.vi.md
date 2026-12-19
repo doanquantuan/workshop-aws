@@ -1,22 +1,22 @@
 ---
 title : "Tạo hàng đợi SQS và DLQ"
-date : 2024-01-01
+date : 2026-12-18
 weight : 1
 chapter : false
 pre : " <b> 5.5.1 </b> "
 ---
-Bước này gồm hai hàng đợi SQS (hàng đợi chính và DLQ) và hai topic SNS. Một topic là `ticketing-ticket-issued` để thông báo vé đã phát hành. Topic còn lại là `ticketing-ops-alerts` để báo cho quản trị viên khi có lỗi. Tách topic như vậy để thông báo của khách và cảnh báo vận hành không lẫn nhau.
+Bước này gồm hai hàng đợi SQS (hàng đợi chính và DLQ) và hai topic SNS. Một topic là ticketing-ticket-issued để thông báo vé đã phát hành. Topic còn lại là ticketing-ops-alerts để báo cho quản trị viên khi có lỗi. Tách topic như vậy để thông báo của khách và cảnh báo vận hành không lẫn nhau.
 
 **Thiết kế trước khi làm**
 
 | Thành phần | Cấu hình | Lý do |
 | :--- | :--- | :--- |
-| `ticketing-ticket-issuance-dlq` | Standard, lưu 14 ngày | Giữ message lỗi đủ lâu để điều tra và đẩy lại |
-| `ticketing-ticket-issuance` | Standard, visibility timeout 180 giây, `maxReceiveCount` 5 | Lambda phát vé tối đa 30 giây (sẽ đặt sau), mà AWS khuyến nghị visibility timeout gấp ít nhất 6 lần timeout của Lambda |
-| `ticketing-ticket-issued` (SNS) | Standard | Topic FIFO không gửi được email hay SMS |
-| `ticketing-ops-alerts` (SNS) | Standard, đăng ký email của bạn | Nhận cảnh báo khi DLQ có message |
+| ticketing-ticket-issuance-dlq | Standard, lưu 14 ngày | Giữ message lỗi đủ lâu để điều tra và đẩy lại |
+| ticketing-ticket-issuance | Standard, visibility timeout 180 giây,maxReceiveCount = 5 | Lambda phát vé tối đa 30 giây (sẽ đặt sau), mà AWS khuyến nghị visibility timeout gấp ít nhất 6 lần timeout của Lambda |
+| ticketing-ticket-issued (SNS) | Standard | Topic FIFO không gửi được email hay SMS |
+| ticketing-ops-alerts (SNS) | Standard, đăng ký email của bạn | Nhận cảnh báo khi DLQ có message |
 
-Tôi chọn SQS Standard thay vì FIFO vì ở tầng Ticket Lambda ta đã chống trùng bằng khóa `ticketId` và điều kiện `attribute_not_exists`. FIFO không cần thiết và có giới hạn thông lượng thấp hơn.
+Tôi chọn SQS Standard thay vì FIFO vì ở tầng Ticket Lambda ta đã chống trùng bằng khóa ticketId và điều kiện attribute_not_exists. FIFO không cần thiết và có giới hạn thông lượng thấp hơn.
 
 #### Tạo DLQ
 DLQ phải có sẵn để gắn vào hàng đợi chính.
@@ -54,7 +54,7 @@ DLQ phải có sẵn để gắn vào hàng đợi chính.
 
 2. Kéo xuống Dead-letter queue, chọn **Enabled**:
    - Choose queue: chọn `ticketing-ticket-issuance-dlq`.
-   - Maximum receives: `5`.
+   - Maximum receives: 5.
 
 ![choose-dlq](/images/5-Workshop/5.5-SQS-DLQ-SNS/choose-dlq.png)
 

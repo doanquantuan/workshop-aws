@@ -1,12 +1,14 @@
 ---
 title: "S3 – Triển khai Frontend"
-date: 2024-01-01
+date: 2026-12-18
 weight: 3
 chapter: false
 pre: " <b> 5.7.3 </b> "
 ---
 
 ### Bước 0: Chuẩn bị giá trị cần dùng
+
+git clone dự án về: https://github.com/doanquantuan/ticketing-web.git
 
 Ghi sẵn các giá trị sau (viết ra chỗ tạm, không đưa vào tài liệu nộp):
 
@@ -25,7 +27,7 @@ Mở `config.js` đã tải về và điền:
 - `clientId`: App client ID.
 - `apiBase`: để trống `''`, vì web và API dùng chung tên miền CloudFront.
 - `events`: `id` phải đúng với `eventId` trong bảng `ticketing-events` (ví dụ `evt-001`).
-
+code-config.png
 ---
 
 ### Bước 2: Tạo S3 bucket

@@ -1,242 +1,106 @@
 ---
-title : "Prerequiste"
-date : 2024-01-01 
-weight : 2 
+title : "Prerequisites"
+date : 2026-12-18
+weight : 2
 chapter : false
 pre : " <b> 5.2. </b> "
 ---
 
-#### IAM permissions
-Add the following IAM permission policy to your user account to deploy and cleanup this workshop.
+#### Secure the Root Account
+Sign in with the root account, click the account name in the top-right corner, go to **Security credentials**, and enable MFA. After that, use the root account only when strictly required.
+
+#### Set up an IAM User and Administrative Access via an IAM Role (MFA & Least Privilege)
+**Step 1: Create the IAM User** `admin-dev`
+1. Sign in to AWS with the **Root Account**.
+2. Open **IAM** → **Users** → **Create user**.
+3. Enter the username `admin-dev`.
+4. Enable **AWS Management Console** access and create a password for the user. Click **Next**.
+![Create IAM user admin-dev with AWS Management Console access](/images/5-Workshop/5.2-Prerequisite/create-admin-dev.png)
+5. On the **Set permissions** step, click **Next**, then click **Create user**.
+![Skip permissions on the Set permissions step when creating admin-dev](/images/5-Workshop/5.2-Prerequisite/set-permissions.png)
+6. Open the newly created user, go to **Security credentials → Assign MFA device**, and configure MFA.
+![Assign an MFA device to the admin-dev user](/images/5-Workshop/5.2-Prerequisite/setup-mfa.png)
+
+**Step 2: Create the Role** `ticketing-admin`
+1. Open **IAM** → **Roles** → **Create role**.
+![Open Create role in the IAM console](/images/5-Workshop/5.2-Prerequisite/create-role-ticketing-admin.png)
+2. For Trusted entity type, select **AWS account**, choose **This account**, and check **Require MFA**. Click **Next**.
+![Select AWS account trusted entity type with Require MFA enabled](/images/5-Workshop/5.2-Prerequisite/select-role-type.png)
+3. Attach the **AdministratorAccess** policy and click **Next**.
+![Attach AdministratorAccess policy to the ticketing-admin role](/images/5-Workshop/5.2-Prerequisite/add-permistion.png)
+4. Set Role name to `ticketing-admin`, then click **Create role**.
+![Set the role name to ticketing-admin](/images/5-Workshop/5.2-Prerequisite/role-name.png)
+5. Open the newly created role, go to the **Trust relationships** tab → **Edit trust policy**, and replace it with the following content (replace `ACCOUNT_ID` with your AWS account ID):
 ```
 {
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "VisualEditor0",
-            "Effect": "Allow",
-            "Action": [
-                "cloudformation:*",
-                "cloudwatch:*",
-                "ec2:AcceptTransitGatewayPeeringAttachment",
-                "ec2:AcceptTransitGatewayVpcAttachment",
-                "ec2:AllocateAddress",
-                "ec2:AssociateAddress",
-                "ec2:AssociateIamInstanceProfile",
-                "ec2:AssociateRouteTable",
-                "ec2:AssociateSubnetCidrBlock",
-                "ec2:AssociateTransitGatewayRouteTable",
-                "ec2:AssociateVpcCidrBlock",
-                "ec2:AttachInternetGateway",
-                "ec2:AttachNetworkInterface",
-                "ec2:AttachVolume",
-                "ec2:AttachVpnGateway",
-                "ec2:AuthorizeSecurityGroupEgress",
-                "ec2:AuthorizeSecurityGroupIngress",
-                "ec2:CreateClientVpnEndpoint",
-                "ec2:CreateClientVpnRoute",
-                "ec2:CreateCustomerGateway",
-                "ec2:CreateDhcpOptions",
-                "ec2:CreateFlowLogs",
-                "ec2:CreateInternetGateway",
-                "ec2:CreateLaunchTemplate",
-                "ec2:CreateNetworkAcl",
-                "ec2:CreateNetworkInterface",
-                "ec2:CreateNetworkInterfacePermission",
-                "ec2:CreateRoute",
-                "ec2:CreateRouteTable",
-                "ec2:CreateSecurityGroup",
-                "ec2:CreateSubnet",
-                "ec2:CreateSubnetCidrReservation",
-                "ec2:CreateTags",
-                "ec2:CreateTransitGateway",
-                "ec2:CreateTransitGatewayPeeringAttachment",
-                "ec2:CreateTransitGatewayPrefixListReference",
-                "ec2:CreateTransitGatewayRoute",
-                "ec2:CreateTransitGatewayRouteTable",
-                "ec2:CreateTransitGatewayVpcAttachment",
-                "ec2:CreateVpc",
-                "ec2:CreateVpcEndpoint",
-                "ec2:CreateVpcEndpointConnectionNotification",
-                "ec2:CreateVpcEndpointServiceConfiguration",
-                "ec2:CreateVpnConnection",
-                "ec2:CreateVpnConnectionRoute",
-                "ec2:CreateVpnGateway",
-                "ec2:DeleteCustomerGateway",
-                "ec2:DeleteFlowLogs",
-                "ec2:DeleteInternetGateway",
-                "ec2:DeleteNetworkInterface",
-                "ec2:DeleteNetworkInterfacePermission",
-                "ec2:DeleteRoute",
-                "ec2:DeleteRouteTable",
-                "ec2:DeleteSecurityGroup",
-                "ec2:DeleteSubnet",
-                "ec2:DeleteSubnetCidrReservation",
-                "ec2:DeleteTags",
-                "ec2:DeleteTransitGateway",
-                "ec2:DeleteTransitGatewayPeeringAttachment",
-                "ec2:DeleteTransitGatewayPrefixListReference",
-                "ec2:DeleteTransitGatewayRoute",
-                "ec2:DeleteTransitGatewayRouteTable",
-                "ec2:DeleteTransitGatewayVpcAttachment",
-                "ec2:DeleteVpc",
-                "ec2:DeleteVpcEndpoints",
-                "ec2:DeleteVpcEndpointServiceConfigurations",
-                "ec2:DeleteVpnConnection",
-                "ec2:DeleteVpnConnectionRoute",
-                "ec2:Describe*",
-                "ec2:DetachInternetGateway",
-                "ec2:DisassociateAddress",
-                "ec2:DisassociateRouteTable",
-                "ec2:GetLaunchTemplateData",
-                "ec2:GetTransitGatewayAttachmentPropagations",
-                "ec2:ModifyInstanceAttribute",
-                "ec2:ModifySecurityGroupRules",
-                "ec2:ModifyTransitGatewayVpcAttachment",
-                "ec2:ModifyVpcAttribute",
-                "ec2:ModifyVpcEndpoint",
-                "ec2:ReleaseAddress",
-                "ec2:ReplaceRoute",
-                "ec2:RevokeSecurityGroupEgress",
-                "ec2:RevokeSecurityGroupIngress",
-                "ec2:RunInstances",
-                "ec2:StartInstances",
-                "ec2:StopInstances",
-                "ec2:UpdateSecurityGroupRuleDescriptionsEgress",
-                "ec2:UpdateSecurityGroupRuleDescriptionsIngress",
-                "iam:AddRoleToInstanceProfile",
-                "iam:AttachRolePolicy",
-                "iam:CreateInstanceProfile",
-                "iam:CreatePolicy",
-                "iam:CreateRole",
-                "iam:DeleteInstanceProfile",
-                "iam:DeletePolicy",
-                "iam:DeleteRole",
-                "iam:DeleteRolePolicy",
-                "iam:DetachRolePolicy",
-                "iam:GetInstanceProfile",
-                "iam:GetPolicy",
-                "iam:GetRole",
-                "iam:GetRolePolicy",
-                "iam:ListPolicyVersions",
-                "iam:ListRoles",
-                "iam:PassRole",
-                "iam:PutRolePolicy",
-                "iam:RemoveRoleFromInstanceProfile",
-                "lambda:CreateFunction",
-                "lambda:DeleteFunction",
-                "lambda:DeleteLayerVersion",
-                "lambda:GetFunction",
-                "lambda:GetLayerVersion",
-                "lambda:InvokeFunction",
-                "lambda:PublishLayerVersion",
-                "logs:CreateLogGroup",
-                "logs:DeleteLogGroup",
-                "logs:DescribeLogGroups",
-                "logs:PutRetentionPolicy",
-                "route53:ChangeTagsForResource",
-                "route53:CreateHealthCheck",
-                "route53:CreateHostedZone",
-                "route53:CreateTrafficPolicy",
-                "route53:DeleteHostedZone",
-                "route53:DisassociateVPCFromHostedZone",
-                "route53:GetHostedZone",
-                "route53:ListHostedZones",
-                "route53domains:ListDomains",
-                "route53domains:ListOperations",
-                "route53domains:ListTagsForDomain",
-                "route53resolver:AssociateResolverEndpointIpAddress",
-                "route53resolver:AssociateResolverRule",
-                "route53resolver:CreateResolverEndpoint",
-                "route53resolver:CreateResolverRule",
-                "route53resolver:DeleteResolverEndpoint",
-                "route53resolver:DeleteResolverRule",
-                "route53resolver:DisassociateResolverEndpointIpAddress",
-                "route53resolver:DisassociateResolverRule",
-                "route53resolver:GetResolverEndpoint",
-                "route53resolver:GetResolverRule",
-                "route53resolver:ListResolverEndpointIpAddresses",
-                "route53resolver:ListResolverEndpoints",
-                "route53resolver:ListResolverRuleAssociations",
-                "route53resolver:ListResolverRules",
-                "route53resolver:ListTagsForResource",
-                "route53resolver:UpdateResolverEndpoint",
-                "route53resolver:UpdateResolverRule",
-                "s3:AbortMultipartUpload",
-                "s3:CreateBucket",
-                "s3:DeleteBucket",
-                "s3:DeleteObject",
-                "s3:GetAccountPublicAccessBlock",
-                "s3:GetBucketAcl",
-                "s3:GetBucketOwnershipControls",
-                "s3:GetBucketPolicy",
-                "s3:GetBucketPolicyStatus",
-                "s3:GetBucketPublicAccessBlock",
-                "s3:GetObject",
-                "s3:GetObjectVersion",
-                "s3:GetBucketVersioning",
-                "s3:ListAccessPoints",
-                "s3:ListAccessPointsForObjectLambda",
-                "s3:ListAllMyBuckets",
-                "s3:ListBucket",
-                "s3:ListBucketMultipartUploads",
-                "s3:ListBucketVersions",
-                "s3:ListJobs",
-                "s3:ListMultipartUploadParts",
-                "s3:ListMultiRegionAccessPoints",
-                "s3:ListStorageLensConfigurations",
-                "s3:PutAccountPublicAccessBlock",
-                "s3:PutBucketAcl",
-                "s3:PutBucketPolicy",
-                "s3:PutBucketPublicAccessBlock",
-                "s3:PutObject",
-                "secretsmanager:CreateSecret",
-                "secretsmanager:DeleteSecret",
-                "secretsmanager:DescribeSecret",
-                "secretsmanager:GetSecretValue",
-                "secretsmanager:ListSecrets",
-                "secretsmanager:ListSecretVersionIds",
-                "secretsmanager:PutResourcePolicy",
-                "secretsmanager:TagResource",
-                "secretsmanager:UpdateSecret",
-                "sns:ListTopics",
-                "ssm:DescribeInstanceProperties",
-                "ssm:DescribeSessions",
-                "ssm:GetConnectionStatus",
-                "ssm:GetParameters",
-                "ssm:ListAssociations",
-                "ssm:ResumeSession",
-                "ssm:StartSession",
-                "ssm:TerminateSession"
-            ],
-            "Resource": "*"
-        }
-    ]
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Principal": {
+      "AWS": "arn:aws:iam::ACCOUNT_ID:user/admin-dev"
+    },
+    "Action": "sts:AssumeRole",
+    "Condition": {
+      "Bool": {
+        "aws:MultiFactorAuthPresent": "true"
+      }
+    }
+  }]
 }
+```
+6. On the Role summary page, verify that **Maximum session duration** is set to 1 hour.
+![Verify Maximum session duration is set to 1 hour](/images/5-Workshop/5.2-Prerequisite/maximum-session-duration.png)
 
+**Step 3: Grant AssumeRole Permission to** `admin-dev`
+Open user `admin-dev` → **Permissions** → **Add permissions** → **Create inline policy** → **JSON**:
+```
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": "sts:AssumeRole",
+    "Resource": "arn:aws:iam::ACCOUNT_ID:role/ticketing-admin"
+  }]
+}
 ```
 
-#### Provision resources using CloudFormation
+Name the policy `assume-ticketing-admin`, then create the policy.
 
-In this lab, we will use **N.Virginia region (us-east-1)**.
+**Step 4: Grant Read-Only Access to AWS Resources**
+1. Open user `admin-dev` → **Permissions** → **Add permissions**.
+2. Select **Attach policies directly**.
+3. Search for and select the **ReadOnlyAccess** policy. Click **Next**.
+![Attach ReadOnlyAccess policy directly to admin-dev](/images/5-Workshop/5.2-Prerequisite/ReadOnlyAccess.png)
 
-To prepare the workshop environment, deploy this **CloudFormation Template** (click link): [PrivateLinkWorkshop ](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/quickcreate?templateURL=https://s3.us-east-1.amazonaws.com/reinvent-endpoints-builders-session/Nested.yaml&stackName=PLCloudSetup). Accept all of the defaults when deploying the template. 
+4. Click **Add permissions**.
 
-![create stack](/images/5-Workshop/5.2-Prerequisite/create-stack1.png)
+After this step, `admin-dev` has:
+- *ReadOnlyAccess*: view AWS resource information and configurations.
+- *assume-ticketing-admin*: switch to the administrative role when needed.
+- *MFA*: additional authentication required when assuming the role.
 
-+ Tick 2 acknowledgement boxes
-+ Choose **Create stack**
+**Step 5: Test Role Switching**
+1. Sign out of the Root Account.
+2. Sign in as `admin-dev` and complete MFA authentication.
+3. Click the account name in the top-right corner → **Switch role**.
+4. Enter your Account ID and the Role name `ticketing-admin`.
+5. Confirm that the role switch succeeded by performing an administrative action.
 
-![create stack](/images/5-Workshop/5.2-Prerequisite/create-stack2.png)
 
-The **ClouddFormation** deployment requires about 15 minutes to complete.
+#### **Set up Cost Alerts (AWS Budget)**
+1. Go to **Billing and Cost Management → Budgets → Create budget**.
+![Open Create budget in AWS Billing and Cost Management](/images/5-Workshop/5.2-Prerequisite/create-budget.png)
+2. Select the **Monthly cost budget** template.
+![Select the Monthly cost budget template](/images/5-Workshop/5.2-Prerequisite/template-budget.png)
+3. Set the budget name to `ticketing-monthly-cost-budget`.
+4. Set the monthly budget amount to **10 USD**.
+5. Enter the email address to receive alerts when costs reach the notification threshold.
+6. Click **Create budget** to finish.
+![Configure budget name, 10 USD monthly limit, and alert email recipient](/images/5-Workshop/5.2-Prerequisite/budget-name.png)
 
-![complete](/images/5-Workshop/5.2-Prerequisite/complete.png)
 
-+ **2 VPCs** have been created
+#### Select the AWS Region
+Select **Asia Pacific (Singapore) ap-southeast-1** in the top-right corner and use this Region for all resources. The only exception is the AWS WAF Web ACL attached to CloudFront, which must be created in **us-east-1** (we will remind you when we reach that step).
 
-![vpcs](/images/5-Workshop/5.2-Prerequisite/vpcs.png)
-
-+ **3 EC2s** have been created
-
-![EC2](/images/5-Workshop/5.2-Prerequisite/ec2.png)
+#### AWS Resource Naming Convention
+Use the prefix `ticketing-` for all resources and attach the tag `Project = ticketing` to make resources easy to locate and clean up.

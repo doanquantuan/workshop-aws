@@ -1,6 +1,6 @@
 ---
 title : "Giới thiệu"
-date : 2024-01-01
+date : 2026-12-18
 weight : 1
 chapter : false
 pre : " <b> 5.1. </b> "
@@ -30,8 +30,8 @@ Hệ thống được phân chia thành các tầng rõ ràng, mỗi tầng đ�
 | :--- | :--- | :--- |
 | **Client** | Trình duyệt web | Giao diện cho Khách hàng (đặt vé), Nhân viên (check-in) và Quản trị viên (quản lý sự kiện) |
 | **Frontend & Edge** | Amazon S3, Amazon CloudFront, AWS WAF | Lưu trữ và phân phối website tĩnh, làm điểm truy cập duy nhất cho API, chặn tấn công phổ biến và giới hạn tốc độ (rate limiting) |
-| **Định danh & Phân quyền** | Amazon Cognito | Xác thực người dùng và phân quyền theo nhóm (`customer`, `staff`, `admin`) thông qua JWT |
-| **Application** | Amazon API Gateway (HTTP API), AWS Lambda | Xác thực JWT, định tuyến API và chạy 4 hàm xử lý chính: `booking` (đặt vé), `ticket` (phát vé), `notification` (gửi thông báo), `checkin` (soát vé) |
+| **Định danh & Phân quyền** | Amazon Cognito | Xác thực người dùng và phân quyền theo nhóm (customer, staff, admin) thông qua JWT |
+| **Application** | Amazon API Gateway (HTTP API), AWS Lambda | Xác thực JWT, định tuyến API và chạy 4 hàm xử lý chính: **booking** (đặt vé), **ticket** (phát vé), **notification** (gửi thông báo), **checkin** (soát vé) |
 | **Data & Messaging** | Amazon DynamoDB, Amazon SQS (+ DLQ), Amazon SNS, Amazon SES | Lưu trữ dữ liệu sự kiện/đơn hàng/vé, hàng đợi phát vé bất đồng bộ kèm Dead-Letter Queue, điều phối sự kiện và gửi email xác nhận |
 | **Bảo mật & Giám sát** | AWS KMS, AWS CloudTrail, Amazon CloudWatch, AWS IAM | Mã hóa dữ liệu bằng Customer Managed Key, ghi nhật ký kiểm toán (audit), thiết lập alarm/dashboard giám sát và phân quyền tối thiểu (least privilege) |
 
@@ -42,27 +42,28 @@ Hệ thống được phân chia thành các tầng rõ ràng, mỗi tầng đ�
 1. **Luồng đặt vé & phát vé bất đồng bộ:**
    - Người dùng đăng nhập qua **Cognito** để nhận ID token và gửi yêu cầu đặt vé qua **CloudFront + WAF** tới **API Gateway**.
    - **API Gateway** xác thực JWT và chuyển yêu cầu đến **Booking Lambda**.
-   - **Booking Lambda** trừ số lượng vé còn lại trong **DynamoDB**, lưu đơn hàng ở trạng thái `PENDING`, rồi đẩy `bookingId` vào hàng đợi **SQS** và trả phản hồi nhanh cho người dùng (`202 Accepted`).
-   - **Ticket Lambda** đọc message từ **SQS**, phát hành vé một cách idempotent, cập nhật đơn hàng sang `CONFIRMED` và phát sự kiện tới **SNS**. Nếu xử lý lỗi quá số lần quy định, message sẽ chuyển sang **DLQ** để cảnh báo.
+   - **Booking Lambda** trừ số lượng vé còn lại trong **DynamoDB**, lưu đơn hàng ở trạng thái **PENDING**, rồi đẩy mã đơn hàng (bookingId) vào hàng đợi **SQS** và trả phản hồi nhanh cho người dùng (202 Accepted).
+   - **Ticket Lambda** đọc message từ **SQS**, phát hành vé một cách idempotent, cập nhật đơn hàng sang **CONFIRMED** và phát sự kiện tới **SNS**. Nếu xử lý lỗi quá số lần quy định, message sẽ chuyển sang **DLQ** để cảnh báo.
    - **Notification Lambda** nhận sự kiện từ **SNS** và gửi email xác nhận vé cho khách hàng qua **Amazon SES**.
 
 2. **Luồng check-in tại cổng sự kiện:**
-   - Nhân viên (nhóm `staff`) gửi mã vé qua **CloudFront + WAF** → **API Gateway** → **Check-in Lambda**.
+   - Nhân viên (nhóm **staff**) gửi mã vé qua **CloudFront + WAF** → **API Gateway** → **Check-in Lambda**.
    - **Check-in Lambda** xác minh tính hợp lệ và cập nhật trạng thái vé sang đã sử dụng trong **DynamoDB** trong một thao tác nguyên tử, đảm bảo mỗi vé chỉ qua cổng duy nhất một lần.
 
 ---
 
 ### Nội dung chính của workshop
 
-Workshop được triển khai tuần tự từ nền tảng bảo mật đến từng tầng kiến trúc (chủ yếu tại Region **Singapore `ap-southeast-1`**, riêng AWS WAF cho CloudFront tại `us-east-1`):
+Workshop được triển khai tuần tự từ nền tảng bảo mật đến từng tầng kiến trúc (chủ yếu tại Region **Singapore ap-southeast-1**, riêng AWS WAF cho CloudFront tại **us-east-1**):
 
 1. **5.2 – Chuẩn bị:** Bảo vệ tài khoản root, thiết lập IAM User/Role với MFA & quyền tối thiểu, cấu hình AWS Budget và quy ước đặt tên tài nguyên.
 2. **5.3 – Amazon Cognito:** Khởi tạo User Pool, nhóm phân quyền và kiểm thử luồng đăng nhập lấy JWT token.
-3. **5.4 – Amazon DynamoDB:** Thiết kế và tạo các bảng dữ liệu (`ticketing-events`, `ticketing-bookings`, `ticketing-tickets`).
+3. **5.4 – Amazon DynamoDB:** Thiết kế và tạo các bảng dữ liệu (ticketing-events, ticketing-bookings, ticketing-tickets).
 4. **5.5 – SQS, DLQ & SNS:** Thiết lập hàng đợi phát vé bất đồng bộ, Dead-Letter Queue, các SNS topic thông báo và cảnh báo vận hành.
-5. **5.6 – AWS Lambda & SES:** Xác minh Amazon SES và triển khai 4 hàm Lambda cốt lõi (`booking`, `ticket`, `notification`, `checkin`).
-6. **5.7 – API Gateway, CloudFront, WAF & S3:** Dựng HTTP API gắn Cognito JWT Authorizer, bảo vệ qua CloudFront + WAF (`X-Origin-Verify`, rate limiting) và triển khai giao diện tĩnh trên S3.
+5. **5.6 – AWS Lambda & SES:** Xác minh Amazon SES và triển khai 4 hàm Lambda cốt lõi (booking, ticket, notification, checkin).
+6. **5.7 – API Gateway, CloudFront, WAF & S3:** Dựng HTTP API gắn Cognito JWT Authorizer, bảo vệ qua CloudFront + WAF (X-Origin-Verify, rate limiting) và triển khai giao diện tĩnh trên S3.
 7. **5.8 – KMS, CloudTrail & CloudWatch:** Bật mã hóa đầu cuối bằng KMS cho DynamoDB/SQS/SNS, cấu hình CloudTrail audit log, thiết lập bộ CloudWatch Alarms và Dashboard vận hành.
+8. **5.9 – Dọn dẹp tài nguyên:** Xóa toàn bộ tài nguyên đã triển khai theo đúng thứ tự an toàn và lên lịch xóa khóa KMS để tránh phát sinh chi phí.
 
 ---
 
